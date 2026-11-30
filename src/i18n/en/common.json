@@ -236,6 +236,12 @@
               "community": "no",
               "business": "no",
               "enterprise": "yes"
+            },
+            "monthly_report": {
+              "label": "Monthly report",
+              "community": "no",
+              "business": "no",
+              "enterprise": "yes"
             }
           }
         },
