@@ -43,12 +43,12 @@ const cols = ["community", "business", "enterprise"] as const;
 // common.home.pricing_matrix.groups.<g>.rows.<r>.{label,community,business,enterprise}.
 const groups = [
   { key: "connectivity", rows: ["admin_tunnel", "app_tunnel", "firewall_reconciliation", "multi_domain"] },
-  { key: "apps", rows: ["templates", "unlimited"] },
+  { key: "apps", rows: ["unlimited"] },
   { key: "identity", rows: ["sso", "audit", "attestation"] },
-  { key: "updates", rows: ["manual_updates", "version_cve_visibility", "auto_updates", "cve_remediation", "vulnerability_report"] },
-  { key: "observability", rows: ["dashboard", "internal_alerts", "external_alerts", "central", "monthly_report"] },
-  { key: "data", rows: ["manual_backups", "automatic_backups", "immutable"] },
-  { key: "support", rows: ["community_support", "helpdesk", "oncall", "installation", "sla", "app_support"] },
+  { key: "updates", rows: ["app_updates", "version_visibility", "vulnerability_watch"] },
+  { key: "observability", rows: ["dashboard_alerts", "external_alerts", "central", "monthly_report"] },
+  { key: "data", rows: ["backups"] },
+  { key: "support", rows: ["support_channel", "response_time", "setup_help"] },
 ] as const;
 
 const base = "common.home.pricing_matrix";
