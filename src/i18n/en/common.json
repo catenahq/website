@@ -51,36 +51,36 @@
   },
   "home": {
     "hero": {
-      "headline": "Own the software your business depends on.",
-      "subheadline": "The everyday tools your business depends on - files, email, chat, booking, CRM, and your own custom apps - on a server that's yours."
+      "headline": "Your business apps on your own server, taken care of.",
+      "subheadline": "Files, email, chat, booking and CRM on a server that's yours. Pick your apps; Catena installs them, backs them up, watches for vulnerabilities and tells you when something needs you."
     },
     "features": {
       "title": "The environment that runs your services",
       "subtitle": "Catena installs to a dedicated VPS or computer you own to securely provide integrated capabilities.",
       "items": {
         "secure_connections": {
-          "title": "Secure connections",
-          "body": "Keeps your services safe through dedicated Admin and App tunnels, with DDoS protection. Keeps your server safe with automatic firewall and port reconciliation."
+          "title": "Closed to strangers",
+          "body": "Private admin access, app tunnels with DDoS protection, and a firewall Catena keeps in line."
         },
         "backups": {
-          "title": "Backup, restore, and migrate",
-          "body": "Keep your data safe with verifiable, incremental backups, then restore a single app or the whole server, or move it to a new machine."
+          "title": "Your data comes back when you need it",
+          "body": "Verified, incremental backups: restore one app or the whole server, or move to a new machine."
         },
         "sso": {
-          "title": "Single sign-on",
-          "body": "One login across every service, with role-based permissions and an audit trail."
+          "title": "One login for your apps",
+          "body": "One account across your apps, with groups that decide who opens what."
         },
         "safe_updates": {
-          "title": "Safe updates",
-          "body": "Your infrastructure and services stay up to date automatically, with continuous threat monitoring and automatic fault recovery."
+          "title": "Up to date without the breakage",
+          "body": "Each update is checked and rolled back if it fails; new vulnerabilities in your apps are flagged."
         },
         "admin_dashboard": {
-          "title": "Admin dashboard",
-          "body": "Monitor your infrastructure, services, users, and their permissions from a single, unified pane of glass."
+          "title": "Everything on one page",
+          "body": "Your server, apps, backups and alerts in one panel."
         },
         "monitoring": {
-          "title": "Monitoring and alerts",
-          "body": "Get alerts when a service goes down or the server's resources are overused."
+          "title": "Know before your users do",
+          "body": "An email or a webhook when a service goes down, a backup fails or the server runs short of resources."
         }
       }
     },
@@ -89,7 +89,7 @@
       "intro": "Install the apps your business needs: files, photos, chat, customer relationship management, accounting and much more.",
       "catalog_count": "<a href='https://docs.catena.run/en/configure-apps/'>{count} apps ready to install</a>",
       "catalog_link": "<a href='https://docs.catena.run/en/configure-apps/'>Apps ready to install</a>",
-      "configure": "Is an app missing? <a href='https://docs.catena.run/en/configure-apps/'>Learn how to configure it for Catena</a>."
+      "configure": "Missing an app? <a href='https://github.com/catenahq/catena-templates/issues/new?template=app-request.yml'>Ask for it</a>."
     },
     "pricing_matrix": {
       "title": "Community, Catena Pro, or Catena Business",
@@ -116,7 +116,7 @@
               "enterprise": "yes"
             },
             "app_tunnel": {
-              "label": "App tunnel + DDoS (Cloudflare)",
+              "label": "App tunnel + DDoS protection (Cloudflare)",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
@@ -138,14 +138,8 @@
         "apps": {
           "label": "Apps",
           "rows": {
-            "templates": {
-              "label": "Reusable app templates",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
             "unlimited": {
-              "label": "Unlimited app deployment",
+              "label": "Unlimited apps from the catalog",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
@@ -178,49 +172,31 @@
         "updates": {
           "label": "Updates and security",
           "rows": {
-            "manual_updates": {
-              "label": "Manual updates",
+            "app_updates": {
+              "label": "App updates",
+              "community": "Manual",
+              "business": "Automatic",
+              "enterprise": "Automatic"
+            },
+            "version_visibility": {
+              "label": "Version visibility",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
             },
-            "version_cve_visibility": {
-              "label": "Version visibility and security alerts",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "auto_updates": {
-              "label": "Automatic updates",
-              "community": "no",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "cve_remediation": {
-              "label": "Automatic CVE remediation",
-              "community": "no",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "vulnerability_report": {
-              "label": "Full vulnerability list and SBOM",
-              "community": "no",
-              "business": "no",
-              "enterprise": "yes"
+            "vulnerability_watch": {
+              "label": "Vulnerability watch",
+              "community": "Alerts",
+              "business": "Alerts + automatic fixes",
+              "enterprise": "Alerts + automatic fixes + full list and SBOM"
             }
           }
         },
         "observability": {
           "label": "Observability",
           "rows": {
-            "dashboard": {
-              "label": "Monitoring dashboard",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "internal_alerts": {
-              "label": "On-host alerts",
+            "dashboard_alerts": {
+              "label": "Dashboard and alerts",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
@@ -248,64 +224,34 @@
         "data": {
           "label": "Data and backups",
           "rows": {
-            "manual_backups": {
-              "label": "Manual backups",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "automatic_backups": {
-              "label": "Automatic backups",
-              "community": "Weekly",
-              "business": "Unlimited",
-              "enterprise": "Unlimited"
-            },
-            "immutable": {
-              "label": "Additional immutable backups",
-              "community": "no",
-              "business": "no",
-              "enterprise": "yes"
+            "backups": {
+              "label": "Backups",
+              "community": "Weekly + on demand",
+              "business": "Any schedule",
+              "enterprise": "Any schedule + immutable copies"
             }
           }
         },
         "support": {
           "label": "Support",
           "rows": {
-            "community_support": {
-              "label": "Community support (GitHub issues)",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
+            "support_channel": {
+              "label": "Support channel",
+              "community": "Public issue tracker",
+              "business": "Helpdesk",
+              "enterprise": "Helpdesk + on-call"
             },
-            "installation": {
-              "label": "Installation support",
+            "response_time": {
+              "label": "Response time",
               "community": "no",
-              "business": "no",
-              "enterprise": "yes"
-            },
-            "helpdesk": {
-              "label": "Helpdesk",
-              "community": "no",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "oncall": {
-              "label": "On-call support",
-              "community": "no",
-              "business": "no",
-              "enterprise": "yes"
-            },
-            "sla": {
-              "label": "Service-level agreement",
-              "community": "no",
-              "business": "no",
+              "business": "Next business day, best effort",
               "enterprise": "4 business hours"
             },
-            "app_support": {
-              "label": "App support",
+            "setup_help": {
+              "label": "Setup and app help",
               "community": "no",
               "business": "no",
-              "enterprise": "2 hours / month"
+              "enterprise": "Installation + 2 h a month"
             }
           }
         }

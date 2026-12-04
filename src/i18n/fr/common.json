@@ -51,36 +51,36 @@
   },
   "home": {
     "hero": {
-      "headline": "Possédez les logiciels dont votre entreprise dépend.",
-      "subheadline": "Les outils dont votre entreprise dépend au quotidien - fichiers, courriels, discussions, réservation, CRM et vos propres applications sur mesure - sur un serveur qui vous appartient."
+      "headline": "Vos applications d'affaires sur votre propre serveur, prises en charge.",
+      "subheadline": "Fichiers, courriel, clavardage, réservation et CRM sur un serveur qui vous appartient. Choisissez vos applications; Catena les installe, les sauvegarde, surveille les vulnérabilités et vous avertit quand quelque chose demande votre attention."
     },
     "features": {
       "title": "L'environnement qui fait tourner vos services",
       "subtitle": "Catena s'installe sur un VPS ou un ordinateur dédié que vous possédez pour offrir des capacités intégrées de façon sécuritaire.",
       "items": {
         "secure_connections": {
-          "title": "Connexions sécurisées",
-          "body": "Garde vos services en sécurité grâce à des tunnels Admin et Applications dédiés, avec protection DDoS. Garde votre serveur en sécurité grâce à la réconciliation automatique du pare-feu et des ports."
+          "title": "Fermé aux inconnus",
+          "body": "Accès d'administration privé, tunnels d'applications protégés contre les attaques DDoS et un pare-feu que Catena tient à jour."
         },
         "backups": {
-          "title": "Sauvegarde, restauration et migration",
-          "body": "Gardez vos données en sûreté grâce à des sauvegardes incrémentielles et vérifiables, puis restaurez une seule application ou le serveur entier, ou déplacez-le vers une nouvelle machine."
+          "title": "Vos données reviennent quand vous en avez besoin",
+          "body": "Sauvegardes incrémentielles vérifiées : restaurez une application ou tout le serveur, ou passez à une nouvelle machine."
         },
         "sso": {
-          "title": "Authentification unique",
-          "body": "Une seule connexion pour tous vos services, avec permissions par rôle et piste d'audit."
+          "title": "Une seule connexion pour vos applications",
+          "body": "Un seul compte pour vos applications, avec des groupes qui décident qui ouvre quoi."
         },
         "safe_updates": {
-          "title": "Mises à jour sûres",
-          "body": "Votre infrastructure et vos services restent à jour automatiquement, avec surveillance continue des menaces et reprise automatique en cas de panne."
+          "title": "À jour, sans rien briser",
+          "body": "Chaque mise à jour est vérifiée et annulée si elle échoue; les nouvelles vulnérabilités de vos applications sont signalées."
         },
         "admin_dashboard": {
-          "title": "Tableau de bord d'administration",
-          "body": "Surveillez votre infrastructure, vos services, vos utilisateurs et leurs permissions depuis un seul tableau de bord unifié."
+          "title": "Tout sur une seule page",
+          "body": "Votre serveur, vos applications, vos sauvegardes et vos alertes dans un seul panneau."
         },
         "monitoring": {
-          "title": "Supervision et alertes",
-          "body": "Recevez des alertes quand un service tombe ou que les ressources du serveur sont saturées."
+          "title": "Soyez averti avant vos utilisateurs",
+          "body": "Un courriel ou un webhook quand un service tombe, qu'une sauvegarde échoue ou que le serveur manque de ressources."
         }
       }
     },
@@ -89,7 +89,7 @@
       "intro": "Installez les applications dont votre entreprise a besoin : fichiers, photos, discussions, gestion de la relation client, comptabilité et bien plus.",
       "catalog_count": "<a href='https://docs.catena.run/fr/configure-apps/'>{count} applications prêtes à installer</a>",
       "catalog_link": "<a href='https://docs.catena.run/fr/configure-apps/'>Les applications prêtes à installer</a>",
-      "configure": "Une application manque? <a href='https://docs.catena.run/fr/configure-apps/'>Apprenez à la configurer pour Catena</a>."
+      "configure": "Une application manque? <a href='https://github.com/catenahq/catena-templates/issues/new?template=app-request.yml'>Demandez-la</a>."
     },
     "pricing_matrix": {
       "title": "Communauté, Catena Pro ou Catena Business",
@@ -116,7 +116,7 @@
               "enterprise": "yes"
             },
             "app_tunnel": {
-              "label": "Tunnel Applications + DDoS (Cloudflare)",
+              "label": "Tunnel Applications + protection DDoS (Cloudflare)",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
@@ -138,14 +138,8 @@
         "apps": {
           "label": "Applications",
           "rows": {
-            "templates": {
-              "label": "Modèles d'applications réutilisables",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
             "unlimited": {
-              "label": "Déploiement illimité d'applications",
+              "label": "Applications illimitées du catalogue",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
@@ -178,49 +172,31 @@
         "updates": {
           "label": "Mises à jour et sécurité",
           "rows": {
-            "manual_updates": {
-              "label": "Mises à jour manuelles",
+            "app_updates": {
+              "label": "Mises à jour des applications",
+              "community": "Manuelles",
+              "business": "Automatiques",
+              "enterprise": "Automatiques"
+            },
+            "version_visibility": {
+              "label": "Visibilité des versions",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
             },
-            "version_cve_visibility": {
-              "label": "Visibilité des versions et alertes de sécurité",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "auto_updates": {
-              "label": "Mises à jour automatiques",
-              "community": "no",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "cve_remediation": {
-              "label": "Correction automatique des CVE",
-              "community": "no",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "vulnerability_report": {
-              "label": "Liste complète des vulnérabilités et nomenclature logicielle (SBOM)",
-              "community": "no",
-              "business": "no",
-              "enterprise": "yes"
+            "vulnerability_watch": {
+              "label": "Surveillance des vulnérabilités",
+              "community": "Alertes",
+              "business": "Alertes + correctifs automatiques",
+              "enterprise": "Alertes + correctifs automatiques + liste complète et SBOM"
             }
           }
         },
         "observability": {
           "label": "Supervision",
           "rows": {
-            "dashboard": {
-              "label": "Tableau de bord de supervision",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "internal_alerts": {
-              "label": "Alertes sur l'hôte",
+            "dashboard_alerts": {
+              "label": "Tableau de bord et alertes",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
@@ -248,64 +224,34 @@
         "data": {
           "label": "Données et sauvegardes",
           "rows": {
-            "manual_backups": {
-              "label": "Sauvegardes manuelles",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "automatic_backups": {
-              "label": "Sauvegardes automatiques",
-              "community": "Hebdomadaire",
-              "business": "Illimitée",
-              "enterprise": "Illimitée"
-            },
-            "immutable": {
-              "label": "Sauvegardes immuables supplémentaires",
-              "community": "no",
-              "business": "no",
-              "enterprise": "yes"
+            "backups": {
+              "label": "Sauvegardes",
+              "community": "Hebdomadaires + sur demande",
+              "business": "Horaire au choix",
+              "enterprise": "Horaire au choix + copies immuables"
             }
           }
         },
         "support": {
           "label": "Support",
           "rows": {
-            "community_support": {
-              "label": "Support communautaire (tickets GitHub)",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
+            "support_channel": {
+              "label": "Canal de soutien",
+              "community": "Suivi public des tickets",
+              "business": "Centre d'assistance",
+              "enterprise": "Centre d'assistance + soutien sur appel"
             },
-            "installation": {
-              "label": "Soutien à l'installation",
+            "response_time": {
+              "label": "Délai de réponse",
               "community": "no",
-              "business": "no",
-              "enterprise": "yes"
-            },
-            "helpdesk": {
-              "label": "Centre d'assistance",
-              "community": "no",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "oncall": {
-              "label": "Soutien sur appel",
-              "community": "no",
-              "business": "no",
-              "enterprise": "yes"
-            },
-            "sla": {
-              "label": "Entente de niveau de service",
-              "community": "no",
-              "business": "no",
+              "business": "Jour ouvrable suivant, au mieux",
               "enterprise": "4 heures ouvrables"
             },
-            "app_support": {
-              "label": "Accompagnement applicatif",
+            "setup_help": {
+              "label": "Installation et aide aux applications",
               "community": "no",
               "business": "no",
-              "enterprise": "2 heures / mois"
+              "enterprise": "Installation + 2 h par mois"
             }
           }
         }
