@@ -67,7 +67,7 @@ jobs:
       # never reuses a result, so it builds.
       - name: The CI run of this tree
         id: tree
-        uses: catenahq/contracts/.github/actions/same-tree@ede5b1277e10a673fd5ff7791e4abfd20dbd3738 # main
+        uses: catenahq/contracts/.github/actions/same-tree@633e17fb565a0fbc29239827410b1cc412468167 # main
         with:
           name: ci
           workflow: .github/workflows/ci.yml
@@ -99,7 +99,7 @@ jobs:
           persist-credentials: false
       - name: Check out sibling contracts
         if: steps.site.outcome != 'success'
-        uses: catenahq/contracts/.github/actions/checkout-sibling@ede5b1277e10a673fd5ff7791e4abfd20dbd3738 # main
+        uses: catenahq/contracts/.github/actions/checkout-sibling@633e17fb565a0fbc29239827410b1cc412468167 # main
         with:
           repository: catenahq/contracts
           path: contracts
