@@ -3,12 +3,11 @@ import "@catenahq/contracts/brand/tokens/all.css";
 import "@catenahq/contracts/brand/wordmark/conthrax.css";
 import "../styles/global.css";
 import { Font } from "astro:assets";
-import { ClientRouter } from "astro:transitions";
-import ApplyColorMode from "../components/astrowind/ApplyColorMode.astro";
+import ApplyColorMode from "../components/common/ApplyColorMode.astro";
 import ApplyCurrency from "../components/ApplyCurrency.astro";
-import Intersect from "../components/astrowind/Intersect.astro";
-import Header from "../components/astrowind/Header.astro";
-import Footer from "../components/astrowind/Footer.astro";
+import Intersect from "../components/common/Intersect.astro";
+import Header from "../components/common/Header.astro";
+import Footer from "../components/common/Footer.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { t } from "@catena/i18n";
 import { headerData, footerData } from "../navigation";
@@ -143,20 +142,14 @@ const breadcrumbJsonLd = segments.length === 0 ? null : {
     {breadcrumbJsonLd && (
       <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbJsonLd)} />
     )}
-    <ClientRouter />
     <script>
-      // Remember the language the visitor is actually reading so the
-      // language selector at / can honour it on later visits. Reads the
-      // current <html lang> (updated by the view-transition router on
-      // navigation) and re-fires after each client-side page load.
-      const setLangCookie = () => {
-        const lang = document.documentElement.lang;
-        if (lang === "en" || lang === "fr") {
-          document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`;
-        }
-      };
-      setLangCookie();
-      document.addEventListener("astro:page-load", setLangCookie);
+      // Remember the language the visitor is reading, from <html lang>, so
+      // the language selector at / can honour it on later visits. Every
+      // navigation is a full page load, so this runs once per page.
+      const lang = document.documentElement.lang;
+      if (lang === "en" || lang === "fr") {
+        document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`;
+      }
     </script>
     {umamiScriptUrl && umamiWebsiteId && (
       <script

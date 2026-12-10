@@ -3,13 +3,13 @@
 // Columns are the client-facing edition names (never the internal
 // catena-ce / -ee binary names). This is "what you get per edition," a
 // billing/managed-scope view -- not license gating. A cell is "yes" or
-// "no", rendered as a green check or red x by MatrixCell, or a short text
-// such as an included quantity. Each edition column carries a bronze /
-// silver / gold frame.
+// "no", rendered as a check or an x by MatrixCell, or a short text such as
+// an included quantity. The table sits on a card; each edition column
+// carries a bronze / silver / gold frame.
 import { t } from "@catena/i18n";
 import MatrixCell from "./MatrixCell.astro";
-import Headline from "./astrowind/Headline.astro";
-import WidgetWrapper from "./astrowind/WidgetWrapper.astro";
+import Headline from "./common/Headline.astro";
+import WidgetWrapper from "./common/WidgetWrapper.astro";
 import checkout from "@catenahq/contracts/pricing/checkout.json";
 import { CURRENCIES, editionPrices, type Currency } from "../lib/polar-prices";
 
@@ -58,7 +58,7 @@ const colClass = (c: string) => `val ${c}`;
   <div class="matrix">
     <Headline title={t(locale, `${base}.title`)} subtitle={t(locale, `${base}.intro`)} />
 
-    <div class="table-wrap">
+    <div class="table-wrap rounded-2xl border border-line bg-surface shadow-card p-2 md:p-4">
       <table>
         <thead>
           <tr>
@@ -197,7 +197,7 @@ const colClass = (c: string) => `val ${c}`;
   }
   .group-row th,
   .group-row .val {
-    background: color-mix(in srgb, var(--catena-accent) 8%, transparent);
+    background: var(--catena-surface-subtle);
     border-bottom: 1px solid var(--catena-surface-border);
   }
   .group-row th {

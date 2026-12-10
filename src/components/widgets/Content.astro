@@ -1,0 +1,61 @@
+---
+import { Icon } from "astro-icon/components";
+import Headline from "../common/Headline.astro";
+import WidgetWrapper from "../common/WidgetWrapper.astro";
+import { getColumnsClass, type Headline as HeadlineProps, type Item, type Widget } from "../ui/types";
+
+interface Props extends Omit<HeadlineProps, "classes" | "tagline">, Widget {
+  /** Body text, HTML. */
+  content?: string;
+  items?: Item[];
+  columns?: number;
+}
+
+const { title, subtitle, content, items = [], columns, id, muted = false } = Astro.props;
+---
+
+<WidgetWrapper id={id} muted={muted} containerClass="max-w-5xl">
+  <Headline
+    title={title}
+    subtitle={subtitle}
+    classes={{
+      container: "max-w-xl sm:mx-auto lg:max-w-2xl",
+      title: "text-3xl md:text-4xl",
+      subtitle: "max-w-3xl mx-auto sm:text-center text-xl text-muted",
+    }}
+  />
+  {
+    content && (
+      <div
+        class="mx-auto max-w-3xl mb-12 text-lg leading-relaxed text-default [&_p]:mb-4 [&_a]:text-link [&_a]:underline [&_a]:underline-offset-4 [&_code]:font-mono"
+        set:html={content}
+      />
+    )
+  }
+  {
+    items.length > 0 && (
+      <div class:list={["grid mx-auto gap-y-4 md:gap-y-8 gap-8", getColumnsClass(columns)]}>
+        {items.map(({ title: itemTitle, description, icon }) => (
+          <div class="flex flex-row max-w-none intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+            <div class="flex justify-center">
+              <Icon
+                name={icon || "tabler:check"}
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-ink p-1.5 mr-2"
+              />
+            </div>
+            <div class="mt-1">
+              {itemTitle && <h3 class="text-lg font-semibold leading-6 text-heading ml-2">{itemTitle}</h3>}
+              {description && (
+                <p
+                  class:list={[{ "mt-3": itemTitle }, "text-muted ml-2 [&_a]:text-link [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4"]}
+                  set:html={description}
+                />
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  <slot />
+</WidgetWrapper>
