@@ -1,7 +1,7 @@
 ---
 import ToggleTheme from "./ToggleTheme.astro";
 import ToggleMenu from "./ToggleMenu.astro";
-import type { Link } from "./types";
+import type { Link } from "../ui/types";
 
 interface Props {
   homeHref: string;
@@ -36,7 +36,7 @@ const isActive = (href: string) => href.startsWith("/") && trimSlash(href) === c
     <div class="absolute inset-0"></div>
     <div class="relative text-default py-3 px-3 lg:px-6 mx-auto w-full max-w-7xl lg:grid lg:grid-cols-3 lg:items-center">
       <div class="flex justify-between">
-        <a class="flex items-center gap-2" href={homeHref} data-astro-prefetch>
+        <a class="flex items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus" href={homeHref} data-astro-prefetch>
           <img src="/favicon.svg" alt="" width="28" height="28" class="w-7 h-7" />
           <span class="font-wordmark font-semibold text-xl lowercase text-heading whitespace-nowrap">{brandName}</span>
         </a>
@@ -54,7 +54,7 @@ const isActive = (href: string) => href.startsWith("/") && trimSlash(href) === c
               <li>
                 <a
                   class:list={[
-                    "hover:text-link px-4 py-3 flex items-center whitespace-nowrap",
+                    "hover:text-link px-4 py-3 flex items-center whitespace-nowrap rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
                     { "aw-link-active": isActive(href) },
                   ]}
                   href={href}
@@ -69,7 +69,7 @@ const isActive = (href: string) => href.startsWith("/") && trimSlash(href) === c
       <div class="hidden lg:self-center lg:flex items-center fixed w-full lg:w-auto lg:static justify-end left-0 bottom-0 p-3 lg:p-0 lg:justify-self-end">
         <div class="items-center flex justify-between w-full lg:w-auto gap-2">
           <ToggleTheme label={themeLabel} />
-          <select class="btn-secondary py-2 px-3 text-sm" aria-label={localeCurrency.label} data-locale-currency>
+          <select class="rounded-full border border-control bg-surface text-default text-sm font-medium py-2 px-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus" aria-label={localeCurrency.label} data-locale-currency>
             {localeCurrency.options.map((o) => (
               <option value={o.value} data-href={o.href} selected={o.value === `${currentLocale}-cad`}>
                 {o.text}
@@ -145,7 +145,7 @@ const isActive = (href: string) => href.startsWith("/") && trimSlash(href) === c
         });
       });
 
-      // Sticky header: a background and shadow once the page scrolls.
+      // Sticky header: a background and a bottom border once the page scrolls.
       if (header) {
         let ticking = false;
         const applyStyles = () => {

@@ -1,6 +1,6 @@
 ---
-import Actions from "./Actions.astro";
-import type { CallToAction } from "./types";
+import Button from "../ui/Button.astro";
+import type { CallToAction } from "../ui/types";
 
 interface Props {
   title: string;
@@ -14,16 +14,29 @@ const { title, subtitle, actions = [], id } = Astro.props;
 const reveal = "intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade";
 ---
 
-<section class="relative md:-mt-[76px] not-prose" {...(id ? { id } : {})}>
+<section class="relative md:-mt-[76px] not-prose overflow-hidden" {...(id ? { id } : {})}>
   <div class="absolute inset-0 pointer-events-none hero-bg" aria-hidden="true"></div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
     <div class="py-16 md:py-28">
       <div class="text-center max-w-5xl mx-auto">
-        <h1 class:list={["text-5xl md:text-6xl font-bold leading-tight tracking-tight mb-6 font-heading text-heading", reveal]} set:html={title} />
+        <h1
+          class:list={["text-5xl md:text-6xl font-bold leading-tight tracking-tight text-balance mb-6 font-heading text-heading", reveal]}
+          set:html={title}
+        />
         <div class="max-w-3xl mx-auto">
-          {subtitle && <p class:list={["text-xl text-muted mb-8", reveal]} set:html={subtitle} />}
-          {actions.length > 0 && <Actions actions={actions} class={reveal} />}
+          {subtitle && <p class:list={["text-xl text-muted text-pretty mb-10", reveal]} set:html={subtitle} />}
+          {
+            actions.length > 0 && (
+              <div class:list={["max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4", reveal]}>
+                {actions.map((action) => (
+                  <div class="flex w-full sm:w-auto">
+                    <Button {...action} class="w-full sm:mb-0 whitespace-nowrap" />
+                  </div>
+                ))}
+              </div>
+            )
+          }
         </div>
       </div>
     </div>

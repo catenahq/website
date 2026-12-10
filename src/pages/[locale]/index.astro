@@ -1,11 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Hero from "../../components/astrowind/Hero.astro";
-import Features2 from "../../components/astrowind/Features2.astro";
-import Content from "../../components/astrowind/Content.astro";
-import CallToAction from "../../components/astrowind/CallToAction.astro";
+import Hero from "../../components/widgets/Hero.astro";
+import Features2 from "../../components/widgets/Features2.astro";
+import Steps from "../../components/widgets/Steps.astro";
+import Content from "../../components/widgets/Content.astro";
+import FAQs from "../../components/widgets/FAQs.astro";
+import CallToAction from "../../components/widgets/CallToAction.astro";
+import AppCarousel from "../../components/AppCarousel.astro";
 import PricingMatrix from "../../components/PricingMatrix.astro";
-import { catalogCount } from "../../lib/catalog-count";
+import { readCatalog } from "@catenahq/contracts/catalog/read.mjs";
 import { locales, t } from "@catena/i18n";
 
 export const getStaticPaths = () => locales.map((locale) => ({ params: { locale } }));
@@ -32,11 +35,31 @@ const features = [
   icon,
 }));
 
-const count = await catalogCount();
+// How it works, in order, each step with its icon.
+const steps = [
+  ["server", "tabler:server"],
+  ["install", "tabler:terminal-2"],
+  ["configure", "tabler:world"],
+  ["apps", "tabler:apps"],
+].map(([key, icon]) => ({
+  title: t(locale, `common.home.steps.items.${key}.title`),
+  description: t(locale, `common.home.steps.items.${key}.body`),
+  icon,
+}));
+
+const faqs = ["server", "audience", "data", "subscription", "leave", "domain", "apps"].map((key) => ({
+  title: t(locale, `common.home.faq.items.${key}.question`),
+  description: t(locale, `common.home.faq.items.${key}.answer`),
+}));
+
+// Without the catalog the apps section shows the catalog link with no
+// number, and no carousel.
+const apps = await readCatalog();
 const catalog =
-  count === null
+  apps === null
     ? t(locale, "common.home.apps.catalog_link")
-    : t(locale, "common.home.apps.catalog_count").replace("{count}", String(count));
+    : t(locale, "common.home.apps.catalog_count").replace("{count}", String(apps.length));
+const withLogo = (apps ?? []).filter((app) => app.logo);
 ---
 <Base locale={locale}>
   <Hero
@@ -51,6 +74,7 @@ const catalog =
     items={features}
     muted
   />
+  <Steps id="how-it-works" title={t(locale, "common.home.steps.title")} items={steps} />
   <Content
     id="apps"
     title={t(locale, "common.home.apps.title")}
@@ -60,8 +84,15 @@ const catalog =
       { description: t(locale, "common.home.apps.configure"), icon: "tabler:world" },
     ]}
     columns={2}
-  />
+  >
+    {withLogo.length > 0 && (
+      <div class="mt-12">
+        <AppCarousel apps={withLogo} locale={locale} label={t(locale, "common.home.apps.carousel_label")} />
+      </div>
+    )}
+  </Content>
   <PricingMatrix locale={locale} />
+  <FAQs id="faq" title={t(locale, "common.home.faq.title")} items={faqs} />
   <Content
     id="founder"
     title={t(locale, "common.home.founder.title")}

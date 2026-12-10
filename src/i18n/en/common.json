@@ -84,12 +84,34 @@
         }
       }
     },
+    "steps": {
+      "title": "How it works",
+      "items": {
+        "server": {
+          "title": "A server you own",
+          "body": "A fresh server, rented or your own, with 4 GB of memory or more. <a href='https://docs.catena.run/en/installation/'>See the requirements</a>."
+        },
+        "install": {
+          "title": "One command from your computer",
+          "body": "The installer opens in your browser, asks how to reach the server and for your email, then installs Catena on the server."
+        },
+        "configure": {
+          "title": "Your domain and backup storage",
+          "body": "In the admin panel, connect your domain and choose the storage your backups go to. <a href='https://docs.catena.run/en/configuration/'>The setup order</a>."
+        },
+        "apps": {
+          "title": "Apps from the catalog",
+          "body": "Add the apps you need. They are backed up and watched, you update them from the panel, and you hear about it when something needs you."
+        }
+      }
+    },
     "apps": {
       "title": "An app for every need",
       "intro": "Install the apps your business needs: files, photos, chat, customer relationship management, accounting and much more.",
-      "catalog_count": "<a href='https://docs.catena.run/en/configure-apps/'>{count} apps ready to install</a>",
-      "catalog_link": "<a href='https://docs.catena.run/en/configure-apps/'>Apps ready to install</a>",
-      "configure": "Missing an app? <a href='https://github.com/catenahq/catena-templates/issues/new?template=app-request.yml'>Ask for it</a>."
+      "catalog_count": "<a href='https://docs.catena.run/en/catalog/'>{count} apps ready to install</a>",
+      "catalog_link": "<a href='https://docs.catena.run/en/catalog/'>Apps ready to install</a>",
+      "configure": "Missing an app? <a href='https://github.com/catenahq/catena-templates/issues/new?template=app-request.yml'>Ask for it</a>.",
+      "carousel_label": "Apps in the catalog"
     },
     "pricing_matrix": {
       "title": "Community, Catena Pro, or Catena Business",
@@ -258,6 +280,39 @@
       },
       "yes_label": "Included",
       "no_label": "Not included"
+    },
+    "faq": {
+      "title": "Questions",
+      "items": {
+        "server": {
+          "question": "What server do I need?",
+          "answer": "A fresh server running Debian, rented or your own. Memory: 4 GB minimum, 6 GB for light apps, 8 GB for heavy apps with many users. <a href='https://docs.catena.run/en/installation/'>Server requirements</a>."
+        },
+        "audience": {
+          "question": "Who is Catena for?",
+          "answer": "Small and mid-size organizations that want to own the software they depend on, with someone comfortable administering a server. <a href='https://docs.catena.run/en/#who-it-is-for'>Who it is for</a>."
+        },
+        "data": {
+          "question": "Where is my data?",
+          "answer": "On your server. Backups are encrypted before they leave it and go to a storage bucket you own. <a href='https://docs.catena.run/en/#data-ownership'>Data ownership</a>."
+        },
+        "subscription": {
+          "question": "What happens to my apps and data without a subscription?",
+          "answer": "They keep running. Community is free and fully functional, and your apps and data are never locked: a subscription adds automation and more panel features. <a href='https://docs.catena.run/en/#editions'>Editions</a>."
+        },
+        "leave": {
+          "question": "How do I leave?",
+          "answer": "Remove the admin panel: your apps keep running with their data, and your backups stay readable with standard tools. <a href='https://docs.catena.run/en/features/backup-restore-migrate/#leaving-catena'>Leaving Catena</a>."
+        },
+        "domain": {
+          "question": "Do I need a domain and Cloudflare?",
+          "answer": "To publish your apps, yes: a domain you own, added to a Cloudflare account (the free plan is enough). Until then, the server publishes nothing and you reach the panel from your computer. <a href='https://docs.catena.run/en/configuration/domain/'>Domain and Cloudflare</a>."
+        },
+        "apps": {
+          "question": "Which apps can I install?",
+          "answer": "The catalog lists every app you add in one step, each with a short description. <a href='https://docs.catena.run/en/catalog/'>App catalog</a>."
+        }
+      }
     },
     "cta": {
       "title": "Ready to own your data again?",

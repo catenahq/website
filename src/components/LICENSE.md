@@ -1,5 +1,5 @@
-The components in this directory are adapted from AstroWind
-(https://github.com/arthelokyo/astrowind), used under the MIT License:
+The components in `common/`, `ui/` and `widgets/` are adapted from AstroWind
+(https://github.com/onwidget/astrowind), used under the MIT License:
 
 MIT License
 

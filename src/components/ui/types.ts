@@ -9,7 +9,8 @@ export interface CallToAction extends Omit<HTMLAttributes<"a">, "slot"> {
 
 export interface Widget {
   id?: string;
-  classes?: Record<string, string | Record<string, string>>;
+  /** A muted band behind the section, to set it apart from its neighbours. */
+  muted?: boolean;
 }
 
 export interface Headline {

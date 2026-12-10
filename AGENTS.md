@@ -29,6 +29,11 @@ catenahq/contracts into `contracts/` under `$GITHUB_WORKSPACE`.
 catenahq/contracts is public, so the sibling-checkout steps need no
 token.
 
+The build also reads the app catalog from the sibling
+`catena-templates/` checkout, through `readCatalog()` of the contracts
+package, which needs uv (README.md, "Build"). Without it the build
+warns once and the home page shows no app count and no carousel.
+
 To roll out a contracts change: edit `contracts/`, push contracts,
 push website (or whichever consumer needs the new value). CI clones
 contracts fresh on every run.
@@ -47,6 +52,8 @@ contracts fresh on every run.
   quotes only.
 - Never mention the operator infrastructure, automation, or any
   filesystem path that lives outside this repo.
+- Never use `ClientRouter` or view transitions: the theme and currency
+  scripts assume full page loads.
 
 ## Working on Astro
 
