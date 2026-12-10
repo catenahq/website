@@ -8,7 +8,7 @@ import FAQs from "../../components/widgets/FAQs.astro";
 import CallToAction from "../../components/widgets/CallToAction.astro";
 import AppCarousel from "../../components/AppCarousel.astro";
 import PricingMatrix from "../../components/PricingMatrix.astro";
-import { catalogApps } from "../../lib/catalog";
+import { readCatalog } from "@catenahq/contracts/catalog/read.mjs";
 import { locales, t } from "@catena/i18n";
 
 export const getStaticPaths = () => locales.map((locale) => ({ params: { locale } }));
@@ -54,7 +54,7 @@ const faqs = ["server", "audience", "data", "subscription", "leave", "domain", "
 
 // Without the catalog the apps section shows the catalog link with no
 // number, and no carousel.
-const apps = await catalogApps();
+const apps = await readCatalog();
 const catalog =
   apps === null
     ? t(locale, "common.home.apps.catalog_link")
