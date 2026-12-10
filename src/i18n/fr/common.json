@@ -93,7 +93,7 @@
         },
         "install": {
           "title": "Une commande depuis votre ordinateur",
-          "body": "L'installateur s'ouvre dans votre navigateur, demande comment joindre le serveur et votre courriel, puis installe tout."
+          "body": "L'installateur s'ouvre dans votre navigateur, demande comment joindre le serveur et votre courriel, puis installe Catena sur le serveur."
         },
         "configure": {
           "title": "Votre domaine et le stockage des sauvegardes",
@@ -101,7 +101,7 @@
         },
         "apps": {
           "title": "Des applications du catalogue",
-          "body": "Ajoutez les applications dont vous avez besoin. Elles sont sauvegardées, mises à jour et surveillées, et vous êtes averti quand quelque chose demande votre attention."
+          "body": "Ajoutez les applications dont vous avez besoin. Elles sont sauvegardées et surveillées, vous les mettez à jour depuis le panneau, et vous êtes averti quand quelque chose demande votre attention."
         }
       }
     },

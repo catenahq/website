@@ -93,7 +93,7 @@
         },
         "install": {
           "title": "One command from your computer",
-          "body": "The installer opens in your browser, asks how to reach the server and for your email, then sets everything up."
+          "body": "The installer opens in your browser, asks how to reach the server and for your email, then installs Catena on the server."
         },
         "configure": {
           "title": "Your domain and backup storage",
@@ -101,7 +101,7 @@
         },
         "apps": {
           "title": "Apps from the catalog",
-          "body": "Add the apps you need. They are backed up, updated and watched, and you hear about it when something needs you."
+          "body": "Add the apps you need. They are backed up and watched, you update them from the panel, and you hear about it when something needs you."
         }
       }
     },

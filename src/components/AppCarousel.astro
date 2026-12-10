@@ -5,7 +5,8 @@
 // reduced motion it stands still and the first row wraps into a grid. Each
 // logo links to the app on the docs catalog page, and each logo notice is
 // listed under the row. Every app given has a logo.
-import { logoName, type CatalogApp } from "../lib/catalog";
+import type { CatalogApp } from "@catenahq/contracts/catalog/read.mjs";
+import { logoName } from "@catenahq/contracts/catalog/logos.mjs";
 
 interface Props {
   apps: CatalogApp[];
@@ -52,7 +53,7 @@ const rows = [false, true];
     <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-muted">
       {withNotice.map((app) => (
         <li>
-          <span class="font-medium">{app[locale].display_name}</span>: {app.logo!.notice}
+          <span class="font-medium">{app[locale].display_name}</span>{locale === "fr" ? " : " : ": "}{app.logo!.notice}
         </li>
       ))}
     </ul>
