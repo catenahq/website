@@ -84,12 +84,34 @@
         }
       }
     },
+    "steps": {
+      "title": "Comment ça fonctionne",
+      "items": {
+        "server": {
+          "title": "Un serveur qui vous appartient",
+          "body": "Un serveur neuf, loué ou à vous, avec au moins 4 Go de mémoire. <a href='https://docs.catena.run/fr/installation/'>Voir les exigences</a>."
+        },
+        "install": {
+          "title": "Une commande depuis votre ordinateur",
+          "body": "L'installateur s'ouvre dans votre navigateur, demande comment joindre le serveur et votre courriel, puis installe tout."
+        },
+        "configure": {
+          "title": "Votre domaine et le stockage des sauvegardes",
+          "body": "Dans le panneau d'administration, branchez votre domaine et choisissez le stockage où vont vos sauvegardes. <a href='https://docs.catena.run/fr/configuration/'>L'ordre de configuration</a>."
+        },
+        "apps": {
+          "title": "Des applications du catalogue",
+          "body": "Ajoutez les applications dont vous avez besoin. Elles sont sauvegardées, mises à jour et surveillées, et vous êtes averti quand quelque chose demande votre attention."
+        }
+      }
+    },
     "apps": {
       "title": "Une application pour chaque besoin",
       "intro": "Installez les applications dont votre entreprise a besoin : fichiers, photos, discussions, gestion de la relation client, comptabilité et bien plus.",
-      "catalog_count": "<a href='https://docs.catena.run/fr/configure-apps/'>{count} applications prêtes à installer</a>",
-      "catalog_link": "<a href='https://docs.catena.run/fr/configure-apps/'>Les applications prêtes à installer</a>",
-      "configure": "Une application manque? <a href='https://github.com/catenahq/catena-templates/issues/new?template=app-request.yml'>Demandez-la</a>."
+      "catalog_count": "<a href='https://docs.catena.run/fr/catalog/'>{count} applications prêtes à installer</a>",
+      "catalog_link": "<a href='https://docs.catena.run/fr/catalog/'>Les applications prêtes à installer</a>",
+      "configure": "Une application manque? <a href='https://github.com/catenahq/catena-templates/issues/new?template=app-request.yml'>Demandez-la</a>.",
+      "carousel_label": "Applications du catalogue"
     },
     "pricing_matrix": {
       "title": "Communauté, Catena Pro ou Catena Business",
@@ -258,6 +280,39 @@
       },
       "yes_label": "Inclus",
       "no_label": "Non inclus"
+    },
+    "faq": {
+      "title": "Questions",
+      "items": {
+        "server": {
+          "question": "De quel serveur ai-je besoin?",
+          "answer": "Un serveur neuf sous Debian, loué ou à vous. Mémoire : 4 Go au minimum, 6 Go pour des applications légères, 8 Go pour des applications lourdes avec beaucoup d'utilisateurs. <a href='https://docs.catena.run/fr/installation/'>Exigences du serveur</a>."
+        },
+        "audience": {
+          "question": "À qui s'adresse Catena?",
+          "answer": "Aux petites et moyennes organisations qui veulent posséder les logiciels dont elles dépendent, avec une personne à l'aise pour administrer un serveur. <a href='https://docs.catena.run/fr/#à-qui-elle-sadresse'>À qui elle s'adresse</a>."
+        },
+        "data": {
+          "question": "Où sont mes données?",
+          "answer": "Sur votre serveur. Les sauvegardes sont chiffrées avant d'en sortir et vont dans un compartiment de stockage qui vous appartient. <a href='https://docs.catena.run/fr/#propriété-des-données'>Propriété des données</a>."
+        },
+        "subscription": {
+          "question": "Qu'arrive-t-il à mes applications et à mes données sans abonnement?",
+          "answer": "Elles continuent de fonctionner. Communauté est gratuite et pleinement fonctionnelle, et vos applications et vos données ne sont jamais verrouillées : un abonnement ajoute l'automatisation et d'autres fonctions du panneau. <a href='https://docs.catena.run/fr/#éditions'>Éditions</a>."
+        },
+        "leave": {
+          "question": "Comment quitter Catena?",
+          "answer": "Retirez le panneau d'administration : vos applications continuent de tourner avec leurs données, et vos sauvegardes restent lisibles avec des outils standards. <a href='https://docs.catena.run/fr/features/backup-restore-migrate/#quitter-catena'>Quitter Catena</a>."
+        },
+        "domain": {
+          "question": "Ai-je besoin d'un domaine et de Cloudflare?",
+          "answer": "Pour publier vos applications, oui : un domaine à vous, ajouté à un compte Cloudflare (le forfait gratuit suffit). D'ici là, le serveur ne publie rien et vous joignez le panneau depuis votre ordinateur. <a href='https://docs.catena.run/fr/configuration/domain/'>Domaine et Cloudflare</a>."
+        },
+        "apps": {
+          "question": "Quelles applications puis-je installer?",
+          "answer": "Le catalogue liste chaque application que vous ajoutez en une étape, avec une courte description. <a href='https://docs.catena.run/fr/catalog/'>Catalogue d'applications</a>."
+        }
+      }
     },
     "cta": {
       "title": "Prêt à reprendre possession de vos données ?",

@@ -17,8 +17,12 @@ import { inter } from "@catenahq/contracts/brand/fonts.mjs";
 //
 // Styling: Tailwind CSS (src/styles/global.css) over the brand theme in
 // @catenahq/contracts, with components adapted from AstroWind under
-// src/components/astrowind/. Inter is self-hosted through the Fonts API,
-// with the entry the docs site shares (contracts brand/fonts.mjs).
+// src/components/{common,ui,widgets}/. Inter is self-hosted through the
+// Fonts API, with the entry the docs site shares (contracts brand/fonts.mjs).
+//
+// App catalog: the home page reads the ready apps of the sibling
+// ../catena-templates checkout at build time (contracts catalog/read.mjs,
+// which needs uv) and serves their logos under /catalog-logos/.
 //
 // SEO: the sitemap emits hreflang alternates per locale and is
 // referenced from public/robots.txt.
@@ -75,6 +79,7 @@ export default defineConfig({
         tabler: [
           "moon", "sun", "check", "brand-github", "world", "apps",
           "shield-lock", "database-export", "key", "refresh", "layout-dashboard", "bell-ringing",
+          "server", "terminal-2", "chevron-down",
         ],
       },
     }),

@@ -1,0 +1,106 @@
+---
+// A row of the catalog apps' logos scrolling sideways, CSS only: the track
+// holds the row twice and moves by half its width, so the second copy takes
+// the first one's place. Hover or keyboard focus inside it pauses it; with
+// reduced motion it stands still and the first row wraps into a grid. Each
+// logo links to the app on the docs catalog page, and each logo notice is
+// listed under the row. Every app given has a logo.
+import { logoName, type CatalogApp } from "../lib/catalog";
+
+interface Props {
+  apps: CatalogApp[];
+  locale: "en" | "fr";
+  label: string;
+}
+
+const { apps, locale, label } = Astro.props;
+const withNotice = apps.filter((app) => app.logo!.notice);
+const rows = [false, true];
+---
+
+<div class="carousel" role="region" aria-label={label} style={`--carousel-duration: ${apps.length * 3}s`}>
+  <div class="track">
+    {
+      rows.map((copy) => (
+        <ul class="row" aria-hidden={copy ? "true" : undefined}>
+          {apps.map((app) => (
+            <li>
+              <a
+                class="flex h-20 items-center justify-center rounded-2xl border border-line bg-surface px-5 shadow-card transition hover:-translate-y-0.5 hover:border-control focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                href={`https://docs.catena.run/${locale}/catalog/#${app.id}`}
+                title={app[locale].display_name}
+                tabindex={copy ? -1 : undefined}
+              >
+                <img
+                  class="h-12 w-auto max-w-[10rem] object-contain"
+                  src={`/catalog-logos/${logoName(app)}`}
+                  alt={app[locale].display_name}
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+{
+  withNotice.length > 0 && (
+    <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-muted">
+      {withNotice.map((app) => (
+        <li>
+          <span class="font-medium">{app[locale].display_name}</span>: {app.logo!.notice}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .carousel {
+    overflow: hidden;
+    padding-block: 0.5rem;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: carousel-scroll var(--carousel-duration) linear infinite;
+  }
+  .carousel:hover .track,
+  .carousel:focus-within .track {
+    animation-play-state: paused;
+  }
+  .row {
+    display: flex;
+    gap: 1rem;
+    padding: 0 1rem 0 0;
+    margin: 0;
+    list-style: none;
+  }
+  @keyframes carousel-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel {
+      mask-image: none;
+    }
+    .track {
+      width: auto;
+      animation: none;
+    }
+    .row {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0;
+    }
+    .row + .row {
+      display: none;
+    }
+  }
+</style>

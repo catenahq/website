@@ -32,6 +32,16 @@ points it at the sandbox (`https://sandbox-api.polar.sh`) for a test.
 Without the token a local build shows no amounts, and a build with `CI` set
 fails; the `site` check builds with `CI=false`.
 
+The home page's apps section reads the app catalog at build time with
+`readCatalog()` from `@catenahq/contracts/catalog/read.mjs`, which runs the
+catalog document of the sibling `../catena-templates` checkout with uv. It
+shows the number of ready apps and a carousel of their logos
+(`src/components/AppCarousel.astro`), each linking to the app on the docs
+catalog page, with each logo's notice under it; the logos are served under
+`/catalog-logos/` (`src/pages/catalog-logos/[file].ts`). A build that cannot
+read the catalog prints one warning and shows the catalog link with no number
+and no carousel.
+
 The header's selector pairs a language with a currency (FR - CA$,
 EN - CA$, EN - US$) and remembers the currency; a browser set to en-US
 starts on US$.
@@ -61,7 +71,8 @@ and on a workstation.
 - the `gates` of the shared workflow: unicode hygiene, repo rules, comment
   prose and duplication (`.jscpd.json`)
 - `site` (`bash ci/run site`): `npm ci`, i18n key parity, Astro typecheck and
-  the build, with no Polar token, so the build renders no amounts
+  the build, with no Polar token, so the build renders no amounts; it runs with
+  uv and the contracts and catena-templates siblings checked out
 - `scan`: the scanctl security scan, with the baseline in `.scanctl/`
 
 ## Add a page
@@ -75,16 +86,34 @@ in `src/i18n/<lang>/`, with the same keys in every locale.
 ## Styling
 
 Tailwind CSS. `src/styles/global.css` loads the brand theme from
-`@catenahq/contracts/brand/theme.css`: utilities such as `bg-page`,
-`text-heading`, `text-muted`, `border-line`, `bg-primary`, and the
-`btn-primary` / `btn-secondary` / `btn-tertiary` buttons the docs site
-shares.
-Sections are built from the widgets in `src/components/astrowind/`,
-adapted from AstroWind (MIT, notice in that directory): `Hero`,
-`Features2`, `Content`, `CallToAction`, inside `WidgetWrapper` with a
-`Headline`. Header and footer content per locale comes from
-`src/navigation.ts`. Icons are Tabler icons through astro-icon; a new
-icon name is added to the `include` list in `astro.config.mjs`.
+`@catenahq/contracts/brand/theme.css` and adds `shadow-card`. Colours come
+only from the theme's utilities: the page sits on the tint `bg-page`, cards
+on `bg-surface` with `border-line` and `shadow-card`, bands inside a card on
+`bg-subtle`, a muted section on `bg-page-muted`; text is `text-heading`,
+`text-default`, `text-muted` and `text-link`; a form control's edge is
+`border-control` and keyboard focus `ring-focus`; a badge or icon chip is
+`bg-accent-soft` with `text-accent-ink`; a status is `text-<status>` on
+`bg-<status>-soft` (info, success, warning, danger); buttons are the
+`btn-primary` / `btn-secondary` / `btn-tertiary` pills the docs site shares.
+
+The components adapted from AstroWind (MIT, notice in
+`src/components/LICENSE.md`) sit in AstroWind's folders:
+
+- `src/components/widgets/`: the home page sections, `Hero`, `Features2`,
+  `Steps`, `FAQs`, `Content` and `CallToAction`;
+- `src/components/common/`: `Header`, `Footer`, `ToggleTheme`, `ToggleMenu`,
+  `ApplyColorMode`, `Intersect` (the reveal on scroll), and `WidgetWrapper`
+  with a `Headline`, which every section uses;
+- `src/components/ui/`: `Button` and the shared `types.ts`.
+
+The site's own components sit beside them in `src/components/`. Header and
+footer content per locale comes from `src/navigation.ts`. Icons are Tabler
+icons through astro-icon; a new icon name is added to the `include` list in
+`astro.config.mjs`.
+
+Every navigation is a full page load: the inline scripts in `<head>` set the
+theme and the currency before first paint, and the other scripts run once on
+load.
 
 The theme toggle stores the visitor's choice and sets `dark` or `light`
 on `<html>`; the brand tokens and Tailwind's `dark:` variant both read
