@@ -287,7 +287,7 @@
     "description": "What Catena collects, what we don't do with it, where data lives, your access / correction / deletion rights under Loi 25 + PIPEDA.",
     "intro": "Catena does not share, sell, rent, or train AI on your data. The whole point of the suite is that you own it.",
     "collect_title": "What we collect",
-    "collect_body": "Contact details and support requests. Payment goes through Polar, the merchant of record, which holds the payment details: card numbers never touch our servers. For clients who subscribe to the central audit log copy, the suite's administrative audit entries (each admin action, who took it, from which address), kept 90 days. The suite's data, its backups, the key that opens them and the credentials of its provider accounts stay on the client's own server and accounts, and never reach our systems.",
+    "collect_body": "Contact details and support requests. Payment goes through Polar, the merchant of record, which holds the payment details: card numbers never touch our servers. The suite's data, its backups, the key that opens them and the credentials of its provider accounts stay on the client's own server and accounts, and never reach our systems.",
     "dont_title": "What we do not do",
     "dont_body": "We do not sell, rent, or share your data. We do not train AI models on it. We do not analyze it for advertising. We do not use third-party trackers on catena.run or docs.catena.run.",
     "where_title": "Where data lives",
