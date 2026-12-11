@@ -36,8 +36,8 @@ The home page's apps section reads the app catalog at build time with
 `readCatalog()` from `@catenahq/contracts/catalog/read.mjs`, which runs the
 catalog document of the sibling `../catena-templates` checkout with uv. It
 shows the number of ready apps and a carousel of their logos
-(`src/components/AppCarousel.astro`), each linking to the app on the docs
-catalog page, with each logo's notice under it; the logos are served under
+(`src/components/AppCarousel.astro`), each linking to the app project's own
+website; the logos are served under
 `/catalog-logos/` (`src/pages/catalog-logos/[file].ts`). A build that cannot
 read the catalog prints one warning and shows the catalog link with no number
 and no carousel.
