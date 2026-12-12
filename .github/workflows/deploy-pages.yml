@@ -68,7 +68,7 @@ jobs:
       # never reuses a result, so it builds.
       - name: The CI run of this tree
         id: tree
-        uses: catenahq/contracts/.github/actions/same-tree@af52bc21de9e10f915c1a7238d05c7b94265e28d # main
+        uses: catenahq/contracts/.github/actions/same-tree@72f4c9aa20e29cae356fe78f412f9861ea6d7ad5 # main
         with:
           name: ci
           workflow: .github/workflows/ci.yml
@@ -100,13 +100,13 @@ jobs:
           persist-credentials: false
       - name: Check out sibling contracts
         if: steps.site.outcome != 'success'
-        uses: catenahq/contracts/.github/actions/checkout-sibling@af52bc21de9e10f915c1a7238d05c7b94265e28d # main
+        uses: catenahq/contracts/.github/actions/checkout-sibling@72f4c9aa20e29cae356fe78f412f9861ea6d7ad5 # main
         with:
           repository: catenahq/contracts
           path: contracts
       - name: Check out sibling catena-templates
         if: steps.site.outcome != 'success'
-        uses: catenahq/contracts/.github/actions/checkout-sibling@af52bc21de9e10f915c1a7238d05c7b94265e28d # main
+        uses: catenahq/contracts/.github/actions/checkout-sibling@72f4c9aa20e29cae356fe78f412f9861ea6d7ad5 # main
         with:
           repository: catenahq/catena-templates
           path: catena-templates
