@@ -1,0 +1,49 @@
+---
+import { Icon } from "astro-icon/components";
+import Headline from "../common/Headline.astro";
+import WidgetWrapper from "../common/WidgetWrapper.astro";
+import type { Headline as HeadlineProps, Item, Widget } from "../ui/types";
+
+// Four numbered steps: a vertical line of cards on small screens, one row with
+// a connector between the markers from the lg breakpoint. A description is
+// HTML.
+
+interface Props extends Omit<HeadlineProps, "classes" | "tagline">, Widget {
+  items: Item[];
+}
+
+const { title, subtitle, items, id, muted = false } = Astro.props;
+---
+
+<WidgetWrapper id={id} muted={muted} containerClass="max-w-6xl">
+  <Headline title={title} subtitle={subtitle} />
+  <ol class="relative grid gap-5 md:gap-6 lg:grid-cols-4">
+    {
+      items.map(({ title: itemTitle, description, icon }, index) => (
+        <li class="relative flex gap-5 lg:flex-col lg:gap-0">
+          {index < items.length - 1 && (
+            <span
+              class="absolute left-6 top-14 -bottom-5 w-px bg-line lg:left-16 lg:right-[-1.5rem] lg:top-6 lg:bottom-auto lg:h-px lg:w-auto"
+              aria-hidden="true"
+            />
+          )}
+          <span class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink ring-4 ring-page">
+            {icon && <Icon name={icon} class="h-6 w-6" aria-hidden="true" />}
+          </span>
+          <div class="flex-1 rounded-2xl border border-line bg-surface p-6 shadow-card lg:mt-5">
+            <p class="text-sm font-semibold text-link">{index + 1}</p>
+            <h3 class="mt-1 text-lg font-semibold tracking-tight text-heading">{itemTitle}</h3>
+            {
+              description && (
+                <p
+                  class="mt-2 text-muted leading-relaxed [&_a]:text-link [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4"
+                  set:html={description}
+                />
+              )
+            }
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</WidgetWrapper>

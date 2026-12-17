@@ -3,13 +3,13 @@
 // Columns are the client-facing edition names (never the internal
 // catena-ce / -ee binary names). This is "what you get per edition," a
 // billing/managed-scope view -- not license gating. A cell is "yes" or
-// "no", rendered as a green check or red x by MatrixCell, or a short text
-// such as an included quantity. Each edition column carries a bronze /
-// silver / gold frame.
+// "no", rendered as a check or an x by MatrixCell, or a short text such as
+// an included quantity. The table sits on a card; each edition column
+// carries a bronze / silver / gold frame.
 import { t } from "@catena/i18n";
 import MatrixCell from "./MatrixCell.astro";
-import Headline from "./astrowind/Headline.astro";
-import WidgetWrapper from "./astrowind/WidgetWrapper.astro";
+import Headline from "./common/Headline.astro";
+import WidgetWrapper from "./common/WidgetWrapper.astro";
 import checkout from "@catenahq/contracts/pricing/checkout.json";
 import { CURRENCIES, editionPrices, type Currency } from "../lib/polar-prices";
 
@@ -43,12 +43,12 @@ const cols = ["community", "business", "enterprise"] as const;
 // common.home.pricing_matrix.groups.<g>.rows.<r>.{label,community,business,enterprise}.
 const groups = [
   { key: "connectivity", rows: ["admin_tunnel", "app_tunnel", "firewall_reconciliation", "multi_domain"] },
-  { key: "apps", rows: ["templates", "unlimited"] },
+  { key: "apps", rows: ["unlimited"] },
   { key: "identity", rows: ["sso", "audit", "attestation"] },
-  { key: "updates", rows: ["manual_updates", "version_cve_visibility", "auto_updates", "cve_remediation", "vulnerability_report"] },
-  { key: "observability", rows: ["dashboard", "internal_alerts", "external_alerts", "central"] },
-  { key: "data", rows: ["manual_backups", "automatic_backups", "immutable"] },
-  { key: "support", rows: ["community_support", "helpdesk", "oncall", "installation", "sla", "app_support"] },
+  { key: "updates", rows: ["app_updates", "version_visibility", "vulnerability_watch"] },
+  { key: "observability", rows: ["dashboard_alerts", "external_alerts", "central", "monthly_report"] },
+  { key: "data", rows: ["backups"] },
+  { key: "support", rows: ["support_channel", "response_time", "setup_help"] },
 ] as const;
 
 const base = "common.home.pricing_matrix";
@@ -58,7 +58,7 @@ const colClass = (c: string) => `val ${c}`;
   <div class="matrix">
     <Headline title={t(locale, `${base}.title`)} subtitle={t(locale, `${base}.intro`)} />
 
-    <div class="table-wrap">
+    <div class="table-wrap rounded-2xl border border-line bg-surface shadow-card p-2 md:p-4">
       <table>
         <thead>
           <tr>
@@ -197,7 +197,7 @@ const colClass = (c: string) => `val ${c}`;
   }
   .group-row th,
   .group-row .val {
-    background: color-mix(in srgb, var(--catena-accent) 8%, transparent);
+    background: var(--catena-surface-subtle);
     border-bottom: 1px solid var(--catena-surface-border);
   }
   .group-row th {

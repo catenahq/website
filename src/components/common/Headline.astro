@@ -1,6 +1,6 @@
 ---
 import { twMerge } from "tailwind-merge";
-import type { Headline as Props } from "./types";
+import type { Headline as Props } from "../ui/types";
 
 const { title, subtitle, tagline, classes = {} } = Astro.props;
 
@@ -13,8 +13,8 @@ const {
 
 {
   (title || subtitle || tagline) && (
-    <div class={twMerge("mb-8 md:mx-auto md:mb-12 text-center", containerClass)}>
-      {tagline && <p class="text-base text-secondary dark:text-accent font-bold tracking-wide uppercase" set:html={tagline} />}
+    <div class={twMerge("mb-10 md:mx-auto md:mb-14 text-center", containerClass)}>
+      {tagline && <p class="mb-3 text-sm text-link font-semibold tracking-wider uppercase" set:html={tagline} />}
       {title && (
         <h2
           class={twMerge("font-bold leading-tight tracking-tight font-heading text-heading text-balance", titleClass)}

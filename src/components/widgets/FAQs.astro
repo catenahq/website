@@ -1,0 +1,63 @@
+---
+import { Icon } from "astro-icon/components";
+import Headline from "../common/Headline.astro";
+import WidgetWrapper from "../common/WidgetWrapper.astro";
+import type { Headline as HeadlineProps, Item, Widget } from "../ui/types";
+
+// Questions as a native accordion: one <details> group per widget, so opening
+// a question closes the others, with no script. An answer is HTML. The page
+// also carries the questions as FAQPage structured data.
+
+interface Props extends Omit<HeadlineProps, "classes" | "tagline">, Widget {
+  items: Item[];
+}
+
+const { title, subtitle, items, id, muted = false } = Astro.props;
+
+const groupName = `faq-${id ?? "list"}`;
+
+const stripHtml = (html = "") =>
+  html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map(({ title: question, description: answer }) => ({
+    "@type": "Question",
+    name: stripHtml(question),
+    acceptedAnswer: { "@type": "Answer", text: stripHtml(answer) },
+  })),
+};
+---
+
+<WidgetWrapper id={id} muted={muted} containerClass="max-w-4xl">
+  <Headline title={title} subtitle={subtitle} />
+  <div class="mx-auto max-w-3xl divide-y divide-line rounded-2xl border border-line bg-surface shadow-card">
+    {
+      items.map(({ title: question, description: answer }, index) => (
+        <details class="group" name={groupName} open={index === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 md:px-8 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-focus [&::-webkit-details-marker]:hidden">
+            <h3 class="text-lg font-semibold tracking-tight text-heading">{question}</h3>
+            <Icon
+              name="tabler:chevron-down"
+              class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 motion-reduce:transition-none group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          {
+            answer && (
+              <p
+                class="px-6 pb-6 md:px-8 -mt-1 text-muted leading-relaxed [&_a]:text-link [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4"
+                set:html={answer}
+              />
+            )
+          }
+        </details>
+      ))
+    }
+  </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</WidgetWrapper>

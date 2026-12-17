@@ -1,7 +1,7 @@
 ---
 import { t } from "@catena/i18n";
-import Headline from "./astrowind/Headline.astro";
-import WidgetWrapper from "./astrowind/WidgetWrapper.astro";
+import Headline from "./common/Headline.astro";
+import WidgetWrapper from "./common/WidgetWrapper.astro";
 
 interface Props {
   locale: "en" | "fr";
@@ -12,7 +12,7 @@ const k = (key: string) => t(locale, `common.contact.email.${key}`);
 ---
 <WidgetWrapper muted>
   <Headline title={k("title")} subtitle={k("intro")} />
-  <div class="flex flex-col max-w-xl mx-auto rounded-lg border border-line bg-page shadow p-4 sm:p-6 lg:p-8 w-full text-center">
+  <div class="flex flex-col max-w-xl mx-auto rounded-2xl border border-line bg-surface shadow-card p-6 sm:p-8 w-full text-center">
     <!-- The address is put together in the browser, so the page's HTML never holds it whole for address harvesters to find. -->
     <p class="text-lg font-semibold">
       <a class="text-link underline" data-email-user="marc" data-email-domain="catena.run"></a>
@@ -22,11 +22,9 @@ const k = (key: string) => t(locale, `common.contact.email.${key}`);
 </WidgetWrapper>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    document.querySelectorAll<HTMLAnchorElement>("[data-email-user]").forEach((link) => {
-      const address = `${link.dataset.emailUser}@${link.dataset.emailDomain}`;
-      link.href = `mailto:${address}`;
-      link.textContent = address;
-    });
+  document.querySelectorAll<HTMLAnchorElement>("[data-email-user]").forEach((link) => {
+    const address = `${link.dataset.emailUser}@${link.dataset.emailDomain}`;
+    link.href = `mailto:${address}`;
+    link.textContent = address;
   });
 </script>

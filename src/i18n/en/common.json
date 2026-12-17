@@ -51,48 +51,70 @@
   },
   "home": {
     "hero": {
-      "headline": "Own the software your business depends on.",
-      "subheadline": "The everyday tools your business depends on - files, email, chat, booking, CRM, and your own custom apps - on a server that's yours."
+      "headline": "Your business apps on your own server, taken care of.",
+      "subheadline": "Your files, email, chat, booking and CRM run on a server that's yours. Pick your apps; Catena installs them, backs them up, watches for vulnerabilities and tells you when something needs you."
     },
     "features": {
       "title": "The environment that runs your services",
       "subtitle": "Catena installs to a dedicated VPS or computer you own to securely provide integrated capabilities.",
       "items": {
         "secure_connections": {
-          "title": "Secure connections",
-          "body": "Keeps your services safe through dedicated Admin and App tunnels, with DDoS protection. Keeps your server safe with automatic firewall and port reconciliation."
+          "title": "Closed to strangers",
+          "body": "Catena keeps the admin access private, puts app tunnels behind DDoS protection and keeps the firewall in line."
         },
         "backups": {
-          "title": "Backup, restore, and migrate",
-          "body": "Keep your data safe with verifiable, incremental backups, then restore a single app or the whole server, or move it to a new machine."
+          "title": "Your data comes back when you need it",
+          "body": "Catena makes verified, incremental backups, as often as you want. Restore one app or the whole server, or move to a new machine whenever required."
         },
         "sso": {
-          "title": "Single sign-on",
-          "body": "One login across every service, with role-based permissions and an audit trail."
+          "title": "One login for your apps",
+          "body": "Use one account or social login to open all your apps, and manage who can access what."
         },
         "safe_updates": {
-          "title": "Safe updates",
-          "body": "Your infrastructure and services stay up to date automatically, with continuous threat monitoring and automatic fault recovery."
+          "title": "Up to date without the breakage",
+          "body": "Each update is checked and rolled back if it fails; new vulnerabilities in your apps are flagged."
         },
         "admin_dashboard": {
-          "title": "Admin dashboard",
-          "body": "Monitor your infrastructure, services, users, and their permissions from a single, unified pane of glass."
+          "title": "Everything on one page",
+          "body": "One panel shows your server, your apps, your backups and your alerts."
         },
         "monitoring": {
-          "title": "Monitoring and alerts",
-          "body": "Get alerts when a service goes down or the server's resources are overused."
+          "title": "Know before your users do",
+          "body": "You get an email or a webhook alert when a service goes down, a backup fails or the server runs short of resources."
+        }
+      }
+    },
+    "steps": {
+      "title": "How it works",
+      "items": {
+        "server": {
+          "title": "A server you own",
+          "body": "A fresh server, rented or your own, with 4 GB of memory or more. <a href='https://docs.catena.run/en/installation/'>See the requirements</a>."
+        },
+        "install": {
+          "title": "One command from your computer",
+          "body": "The installer opens in your browser, asks how to reach the server and for your email, then installs Catena on the server."
+        },
+        "configure": {
+          "title": "Your domain and backup storage",
+          "body": "In the admin panel, connect your domain and choose the storage your backups go to. <a href='https://docs.catena.run/en/configuration/'>The setup order</a>."
+        },
+        "apps": {
+          "title": "Apps from the catalog",
+          "body": "Add the apps you need. They are backed up and watched, you update them from the panel, and you hear about it when something needs you."
         }
       }
     },
     "apps": {
       "title": "An app for every need",
       "intro": "Install the apps your business needs: files, photos, chat, customer relationship management, accounting and much more.",
-      "catalog_count": "<a href='https://docs.catena.run/en/configure-apps/'>{count} apps ready to install</a>",
-      "catalog_link": "<a href='https://docs.catena.run/en/configure-apps/'>Apps ready to install</a>",
-      "configure": "Is an app missing? <a href='https://docs.catena.run/en/configure-apps/'>Learn how to configure it for Catena</a>."
+      "catalog_count": "<a href='https://docs.catena.run/en/catalog/'>{count} apps ready to install</a>",
+      "catalog_link": "<a href='https://docs.catena.run/en/catalog/'>Apps ready to install</a>",
+      "configure": "Missing an app? <a href='https://github.com/catenahq/catena-templates/issues/new?template=app-request.yml'>Ask for it</a>.",
+      "carousel_label": "Apps in the catalog"
     },
     "pricing_matrix": {
-      "title": "Community, Catena Pro, or Catena Business",
+      "title": "Community, Pro, or Business",
       "intro": "Every edition runs on your own server. Community brings all the tools you need to host your applications easily and securely. Pro adds the automation that keeps things patched, backed up, and monitored automatically. Business adds support and compliance.",
       "cols": {
         "community": "Community",
@@ -116,7 +138,7 @@
               "enterprise": "yes"
             },
             "app_tunnel": {
-              "label": "App tunnel + DDoS (Cloudflare)",
+              "label": "App tunnel + DDoS protection (Cloudflare)",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
@@ -138,14 +160,8 @@
         "apps": {
           "label": "Apps",
           "rows": {
-            "templates": {
-              "label": "Reusable app templates",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
             "unlimited": {
-              "label": "Unlimited app deployment",
+              "label": "Unlimited apps from the catalog",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
@@ -178,49 +194,31 @@
         "updates": {
           "label": "Updates and security",
           "rows": {
-            "manual_updates": {
-              "label": "Manual updates",
+            "app_updates": {
+              "label": "App updates",
+              "community": "Manual",
+              "business": "Automatic",
+              "enterprise": "Automatic"
+            },
+            "version_visibility": {
+              "label": "Version visibility",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
             },
-            "version_cve_visibility": {
-              "label": "Version visibility and security alerts",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "auto_updates": {
-              "label": "Automatic updates",
-              "community": "no",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "cve_remediation": {
-              "label": "Automatic CVE remediation",
-              "community": "no",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "vulnerability_report": {
-              "label": "Full vulnerability list and SBOM",
-              "community": "no",
-              "business": "no",
-              "enterprise": "yes"
+            "vulnerability_watch": {
+              "label": "Vulnerability watch",
+              "community": "Alerts",
+              "business": "Alerts + automatic fixes",
+              "enterprise": "Alerts + automatic fixes + full list and SBOM"
             }
           }
         },
         "observability": {
           "label": "Observability",
           "rows": {
-            "dashboard": {
-              "label": "Monitoring dashboard",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "internal_alerts": {
-              "label": "On-host alerts",
+            "dashboard_alerts": {
+              "label": "Dashboard and alerts",
               "community": "yes",
               "business": "yes",
               "enterprise": "yes"
@@ -236,76 +234,85 @@
               "community": "no",
               "business": "no",
               "enterprise": "yes"
+            },
+            "monthly_report": {
+              "label": "Monthly report",
+              "community": "no",
+              "business": "no",
+              "enterprise": "yes"
             }
           }
         },
         "data": {
           "label": "Data and backups",
           "rows": {
-            "manual_backups": {
-              "label": "Manual backups",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "automatic_backups": {
-              "label": "Automatic backups",
-              "community": "Weekly",
-              "business": "Unlimited",
-              "enterprise": "Unlimited"
-            },
-            "immutable": {
-              "label": "Additional immutable backups",
-              "community": "no",
-              "business": "no",
-              "enterprise": "yes"
+            "backups": {
+              "label": "Backups",
+              "community": "Weekly + on demand",
+              "business": "Any schedule",
+              "enterprise": "Any schedule + immutable copies"
             }
           }
         },
         "support": {
           "label": "Support",
           "rows": {
-            "community_support": {
-              "label": "Community support (GitHub issues)",
-              "community": "yes",
-              "business": "yes",
-              "enterprise": "yes"
+            "support_channel": {
+              "label": "Support channel",
+              "community": "Public issue tracker",
+              "business": "Helpdesk",
+              "enterprise": "Helpdesk + on-call"
             },
-            "installation": {
-              "label": "Installation support",
+            "response_time": {
+              "label": "Response time",
               "community": "no",
-              "business": "no",
-              "enterprise": "yes"
-            },
-            "helpdesk": {
-              "label": "Helpdesk",
-              "community": "no",
-              "business": "yes",
-              "enterprise": "yes"
-            },
-            "oncall": {
-              "label": "On-call support",
-              "community": "no",
-              "business": "no",
-              "enterprise": "yes"
-            },
-            "sla": {
-              "label": "Service-level agreement",
-              "community": "no",
-              "business": "no",
+              "business": "Next business day, best effort",
               "enterprise": "4 business hours"
             },
-            "app_support": {
-              "label": "App support",
+            "setup_help": {
+              "label": "Setup and app help",
               "community": "no",
               "business": "no",
-              "enterprise": "2 hours / month"
+              "enterprise": "Installation + 2 h a month"
             }
           }
         }
       },
       "yes_label": "Included",
       "no_label": "Not included"
+    },
+    "faq": {
+      "title": "Questions",
+      "items": {
+        "server": {
+          "question": "What server do I need?",
+          "answer": "A fresh server running Debian, rented or your own. Memory: 4 GB minimum, 6 GB for light apps, 8 GB for heavy apps with many users. <a href='https://docs.catena.run/en/installation/'>Server requirements</a>."
+        },
+        "audience": {
+          "question": "Who is Catena for?",
+          "answer": "Small and mid-size organizations that want to own the software they depend on, with someone comfortable administering a server. <a href='https://docs.catena.run/en/#who-it-is-for'>Who it is for</a>."
+        },
+        "data": {
+          "question": "Where is my data?",
+          "answer": "On your server. Backups are encrypted before they leave it and go to a storage bucket you own. <a href='https://docs.catena.run/en/#data-ownership'>Data ownership</a>."
+        },
+        "subscription": {
+          "question": "What happens to my apps and data without a subscription?",
+          "answer": "They keep running. Community is free and fully functional, and your apps and data are never locked: a subscription adds automation and more panel features. <a href='https://docs.catena.run/en/#editions'>Editions</a>."
+        },
+        "leave": {
+          "question": "How do I leave?",
+          "answer": "Remove the admin panel: your apps keep running with their data, and your backups stay readable with standard tools. <a href='https://docs.catena.run/en/features/backup-restore-migrate/#leaving-catena'>Leaving Catena</a>."
+        },
+        "domain": {
+          "question": "Do I need a domain and Cloudflare?",
+          "answer": "Yes, to publish your apps you need a domain you own, added to a Cloudflare account (the free plan is enough). Until then, the server publishes nothing and you reach the panel from your computer. <a href='https://docs.catena.run/en/configuration/domain/'>Domain and Cloudflare</a>."
+        },
+        "apps": {
+          "question": "Which apps can I install?",
+          "answer": "The catalog lists every app you can add in one step, each with a short description. <a href='https://docs.catena.run/en/catalog/'>App catalog</a>."
+        }
+      }
     },
     "cta": {
       "title": "Ready to own your data again?",
@@ -335,7 +342,7 @@
     "description": "What Catena collects, what we don't do with it, where data lives, your access / correction / deletion rights under Loi 25 + PIPEDA.",
     "intro": "Catena does not share, sell, rent, or train AI on your data. The whole point of the suite is that you own it.",
     "collect_title": "What we collect",
-    "collect_body": "Contact details and support requests. Payment goes through Polar, the merchant of record, which holds the payment details: card numbers never touch our servers. For clients who subscribe to the central audit log copy, the suite's administrative audit entries (each admin action, who took it, from which address), kept 90 days. The suite's data, its backups, the key that opens them and the credentials of its provider accounts stay on the client's own server and accounts, and never reach our systems.",
+    "collect_body": "Contact details and support requests. Payment goes through Polar, the merchant of record, which holds the payment details: card numbers never touch our servers. The suite's data, its backups, the key that opens them and the credentials of its provider accounts stay on the client's own server and accounts, and never reach our systems.",
     "dont_title": "What we do not do",
     "dont_body": "We do not sell, rent, or share your data. We do not train AI models on it. We do not analyze it for advertising. We do not use third-party trackers on catena.run or docs.catena.run.",
     "where_title": "Where data lives",
@@ -355,7 +362,7 @@
     "intro": "These terms cover the relationship between Catena (the service provider) and you (the client). They are deliberately concise: the Master Services Agreement and its schedules, which you accept by signing the Order Form, are the canonical contract; this page summarizes their main commitments.",
     "review_notice": "This page is a draft pending legal review. The binding terms are in the agreements linked below.",
     "scope_title": "Service scope",
-    "scope_body": "The subscription, Catena Pro or Catena Business, is one flat price per server, unlimited apps; it defines what is included, with hands-on support billed hourly as used. See the <a href='/en/en/#pricing'>pricing section</a> for the public model. Changes to scope are agreed in writing.",
+    "scope_body": "The subscription, Catena Pro or Catena Business, is one flat price per server, unlimited apps; it defines what is included, with hands-on support billed hourly as used. See the <a href='/en/#pricing'>pricing section</a> for the public model. Changes to scope are agreed in writing.",
     "billing_title": "Pricing and billing",
     "billing_body": "The managed subscription is one flat monthly price per server for the Edition recorded on your Order Form, billed monthly in advance, with no minimum term. Hands-on support outside your Edition is billed at the published rate in 15-minute increments, as used. Payment and sales tax via Polar, the merchant of record.",
     "ownership_title": "Data ownership",

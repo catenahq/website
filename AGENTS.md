@@ -21,13 +21,18 @@ checkout. Edits in `contracts/` are visible immediately on the next
 `npm run dev` / `npm run build`.
 
 Local dev assumes the standard `catena/website/` + `catena/contracts/`
-sibling layout (the workspace layout). CI mirrors this: the website
-job checks out the website repo into `website/` and catenahq/contracts
-into `contracts/` under `$GITHUB_WORKSPACE`, then runs npm install +
-build with `working-directory: ./website`.
+sibling layout (the workspace layout). CI mirrors this: the `site`
+check runs with website in `ws/website` and catenahq/contracts in
+`ws/contracts`, and the deploy checks out website into `website/` and
+catenahq/contracts into `contracts/` under `$GITHUB_WORKSPACE`.
 
 catenahq/contracts is public, so the sibling-checkout steps need no
 token.
+
+The build also reads the app catalog from the sibling
+`catena-templates/` checkout, through `readCatalog()` of the contracts
+package, which needs uv (README.md, "Build"). Without it the build
+warns once and the home page shows no app count and no carousel.
 
 To roll out a contracts change: edit `contracts/`, push contracts,
 push website (or whichever consumer needs the new value). CI clones
@@ -45,8 +50,13 @@ contracts fresh on every run.
   exists before linking. No naked prose pointers.
 - No emojis or em-dashes in copy or code. Plain hyphens + straight
   quotes only.
+- No AI-slop fragments: no participle in place of a verb, no participle tails after commas, no colon standing in
+  for a verb, no comma list of noun phrases posing as a sentence. Normal short forms stay (FAQ "No.", "14-day trial.",
+  error messages, labels, meta descriptions, reference lists).
 - Never mention the operator infrastructure, automation, or any
   filesystem path that lives outside this repo.
+- Never use `ClientRouter` or view transitions: the theme and currency
+  scripts assume full page loads.
 
 ## Working on Astro
 

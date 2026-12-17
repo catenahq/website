@@ -1,6 +1,7 @@
 /* The site's Tailwind CSS entry. The brand tokens and the Conthrax wordmark
    load from Base.astro; this file adds the brand's Tailwind theme and the
-   site-wide utilities. */
+   site-wide utilities: shadow-card (the card elevation), the fade-in
+   animation and the sticky header's states. */
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "@catenahq/contracts/brand/theme.css";
@@ -10,6 +11,7 @@
 @custom-variant intersect (&:not([no-intersect]));
 
 @theme {
+  --shadow-card: var(--catena-shadow-md);
   --animate-fade: fadeInUp 0.5s both;
 
   @keyframes fadeInUp {

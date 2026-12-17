@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+import Headline from "../common/Headline.astro";
+import WidgetWrapper from "../common/WidgetWrapper.astro";
+import { getColumnsClass, type Headline as HeadlineProps, type Item, type Widget } from "../ui/types";
+
+interface Props extends Omit<HeadlineProps, "classes" | "tagline">, Widget {
+  items: Item[];
+  columns?: number;
+}
+
+const { title, subtitle, items, columns = 3, id, muted = false } = Astro.props;
+---
+
+<WidgetWrapper id={id} muted={muted}>
+  <Headline title={title} subtitle={subtitle} />
+  <div class:list={["grid gap-5 md:gap-6", getColumnsClass(columns)]}>
+    {
+      items.map(({ title: itemTitle, description, icon }) => (
+        <div class="relative flex flex-col rounded-2xl border border-line bg-surface p-7 md:p-8 shadow-card intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+          {icon && (
+            <span class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
+              <Icon name={icon} class="h-6 w-6" aria-hidden="true" />
+            </span>
+          )}
+          <h3 class="text-xl font-semibold tracking-tight text-heading">{itemTitle}</h3>
+          {description && <p class="text-muted leading-relaxed mt-2" set:html={description} />}
+        </div>
+      ))
+    }
+  </div>
+</WidgetWrapper>
