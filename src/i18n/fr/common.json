@@ -52,7 +52,7 @@
   "home": {
     "hero": {
       "headline": "Vos applications d'affaires sur votre propre serveur, prises en charge.",
-      "subheadline": "Fichiers, courriel, clavardage, réservation et CRM sur un serveur qui vous appartient. Choisissez vos applications; Catena les installe, les sauvegarde, surveille les vulnérabilités et vous avertit quand quelque chose demande votre attention."
+      "subheadline": "Vos fichiers, votre courriel, votre clavardage, vos réservations et votre CRM tournent sur un serveur qui vous appartient. Choisissez vos applications; Catena les installe, les sauvegarde, surveille les vulnérabilités et vous avertit quand quelque chose demande votre attention."
     },
     "features": {
       "title": "L'environnement qui fait tourner vos services",
@@ -60,15 +60,15 @@
       "items": {
         "secure_connections": {
           "title": "Fermé aux inconnus",
-          "body": "Accès d'administration privé, tunnels d'applications protégés contre les attaques DDoS et un pare-feu que Catena tient à jour."
+          "body": "Catena garde l'accès d'administration privé, protège les tunnels d'applications contre les attaques DDoS et tient le pare-feu à jour."
         },
         "backups": {
           "title": "Vos données reviennent quand vous en avez besoin",
-          "body": "Sauvegardes incrémentielles vérifiées : restaurez une application ou tout le serveur, ou passez à une nouvelle machine."
+          "body": "Catena fait des sauvegardes incrémentielles vérifiées : vous restaurez une application ou tout le serveur, ou vous passez à une nouvelle machine."
         },
         "sso": {
           "title": "Une seule connexion pour vos applications",
-          "body": "Un seul compte pour vos applications, avec des groupes qui décident qui ouvre quoi."
+          "body": "Un seul compte ouvre toutes vos applications, et des groupes décident qui ouvre quoi."
         },
         "safe_updates": {
           "title": "À jour, sans rien briser",
@@ -76,11 +76,11 @@
         },
         "admin_dashboard": {
           "title": "Tout sur une seule page",
-          "body": "Votre serveur, vos applications, vos sauvegardes et vos alertes dans un seul panneau."
+          "body": "Un seul panneau montre votre serveur, vos applications, vos sauvegardes et vos alertes."
         },
         "monitoring": {
           "title": "Soyez averti avant vos utilisateurs",
-          "body": "Un courriel ou un webhook quand un service tombe, qu'une sauvegarde échoue ou que le serveur manque de ressources."
+          "body": "Vous recevez un courriel ou un webhook quand un service tombe, qu'une sauvegarde échoue ou que le serveur manque de ressources."
         }
       }
     },
@@ -306,7 +306,7 @@
         },
         "domain": {
           "question": "Ai-je besoin d'un domaine et de Cloudflare?",
-          "answer": "Pour publier vos applications, oui : un domaine à vous, ajouté à un compte Cloudflare (le forfait gratuit suffit). D'ici là, le serveur ne publie rien et vous joignez le panneau depuis votre ordinateur. <a href='https://docs.catena.run/fr/configuration/domain/'>Domaine et Cloudflare</a>."
+          "answer": "Oui, pour publier vos applications, il vous faut un domaine à vous, ajouté à un compte Cloudflare (le forfait gratuit suffit). D'ici là, le serveur ne publie rien et vous joignez le panneau depuis votre ordinateur. <a href='https://docs.catena.run/fr/configuration/domain/'>Domaine et Cloudflare</a>."
         },
         "apps": {
           "question": "Quelles applications puis-je installer?",
