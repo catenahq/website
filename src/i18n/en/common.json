@@ -52,7 +52,7 @@
   "home": {
     "hero": {
       "headline": "Your business apps on your own server, taken care of.",
-      "subheadline": "Files, email, chat, booking and CRM on a server that's yours. Pick your apps; Catena installs them, backs them up, watches for vulnerabilities and tells you when something needs you."
+      "subheadline": "Your files, email, chat, booking and CRM run on a server that's yours. Pick your apps; Catena installs them, backs them up, watches for vulnerabilities and tells you when something needs you."
     },
     "features": {
       "title": "The environment that runs your services",
@@ -60,15 +60,15 @@
       "items": {
         "secure_connections": {
           "title": "Closed to strangers",
-          "body": "Private admin access, app tunnels with DDoS protection, and a firewall Catena keeps in line."
+          "body": "Catena keeps the admin access private, puts app tunnels behind DDoS protection and keeps the firewall in line."
         },
         "backups": {
           "title": "Your data comes back when you need it",
-          "body": "Verified, incremental backups: restore one app or the whole server, or move to a new machine."
+          "body": "Catena makes verified, incremental backups, as often as you want. Restore one app or the whole server, or move to a new machine whenever required."
         },
         "sso": {
           "title": "One login for your apps",
-          "body": "One account across your apps, with groups that decide who opens what."
+          "body": "Use one account or social login to open all your apps, and manage who can access what."
         },
         "safe_updates": {
           "title": "Up to date without the breakage",
@@ -76,11 +76,11 @@
         },
         "admin_dashboard": {
           "title": "Everything on one page",
-          "body": "Your server, apps, backups and alerts in one panel."
+          "body": "One panel shows your server, your apps, your backups and your alerts."
         },
         "monitoring": {
           "title": "Know before your users do",
-          "body": "An email or a webhook when a service goes down, a backup fails or the server runs short of resources."
+          "body": "You get an email or a webhook alert when a service goes down, a backup fails or the server runs short of resources."
         }
       }
     },
@@ -114,7 +114,7 @@
       "carousel_label": "Apps in the catalog"
     },
     "pricing_matrix": {
-      "title": "Community, Catena Pro, or Catena Business",
+      "title": "Community, Pro, or Business",
       "intro": "Every edition runs on your own server. Community brings all the tools you need to host your applications easily and securely. Pro adds the automation that keeps things patched, backed up, and monitored automatically. Business adds support and compliance.",
       "cols": {
         "community": "Community",
@@ -306,11 +306,11 @@
         },
         "domain": {
           "question": "Do I need a domain and Cloudflare?",
-          "answer": "To publish your apps, yes: a domain you own, added to a Cloudflare account (the free plan is enough). Until then, the server publishes nothing and you reach the panel from your computer. <a href='https://docs.catena.run/en/configuration/domain/'>Domain and Cloudflare</a>."
+          "answer": "Yes, to publish your apps you need a domain you own, added to a Cloudflare account (the free plan is enough). Until then, the server publishes nothing and you reach the panel from your computer. <a href='https://docs.catena.run/en/configuration/domain/'>Domain and Cloudflare</a>."
         },
         "apps": {
           "question": "Which apps can I install?",
-          "answer": "The catalog lists every app you add in one step, each with a short description. <a href='https://docs.catena.run/en/catalog/'>App catalog</a>."
+          "answer": "The catalog lists every app you can add in one step, each with a short description. <a href='https://docs.catena.run/en/catalog/'>App catalog</a>."
         }
       }
     },
@@ -362,7 +362,7 @@
     "intro": "These terms cover the relationship between Catena (the service provider) and you (the client). They are deliberately concise: the Master Services Agreement and its schedules, which you accept by signing the Order Form, are the canonical contract; this page summarizes their main commitments.",
     "review_notice": "This page is a draft pending legal review. The binding terms are in the agreements linked below.",
     "scope_title": "Service scope",
-    "scope_body": "The subscription, Catena Pro or Catena Business, is one flat price per server, unlimited apps; it defines what is included, with hands-on support billed hourly as used. See the <a href='/en/en/#pricing'>pricing section</a> for the public model. Changes to scope are agreed in writing.",
+    "scope_body": "The subscription, Catena Pro or Catena Business, is one flat price per server, unlimited apps; it defines what is included, with hands-on support billed hourly as used. See the <a href='/en/#pricing'>pricing section</a> for the public model. Changes to scope are agreed in writing.",
     "billing_title": "Pricing and billing",
     "billing_body": "The managed subscription is one flat monthly price per server for the Edition recorded on your Order Form, billed monthly in advance, with no minimum term. Hands-on support outside your Edition is billed at the published rate in 15-minute increments, as used. Payment and sales tax via Polar, the merchant of record.",
     "ownership_title": "Data ownership",

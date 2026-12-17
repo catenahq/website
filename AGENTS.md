@@ -50,6 +50,9 @@ contracts fresh on every run.
   exists before linking. No naked prose pointers.
 - No emojis or em-dashes in copy or code. Plain hyphens + straight
   quotes only.
+- No AI-slop fragments: no participle in place of a verb, no participle tails after commas, no colon standing in
+  for a verb, no comma list of noun phrases posing as a sentence. Normal short forms stay (FAQ "No.", "14-day trial.",
+  error messages, labels, meta descriptions, reference lists).
 - Never mention the operator infrastructure, automation, or any
   filesystem path that lives outside this repo.
 - Never use `ClientRouter` or view transitions: the theme and currency
