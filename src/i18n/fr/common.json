@@ -64,11 +64,11 @@
         },
         "backups": {
           "title": "Vos données reviennent quand vous en avez besoin",
-          "body": "Catena fait des sauvegardes incrémentielles vérifiées : vous restaurez une application ou tout le serveur, ou vous passez à une nouvelle machine."
+          "body": "Catena fait des sauvegardes incrémentielles vérifiées, aussi souvent que vous le voulez. Restaurez une application ou tout le serveur, ou passez à une nouvelle machine au besoin."
         },
         "sso": {
           "title": "Une seule connexion pour vos applications",
-          "body": "Un seul compte ouvre toutes vos applications, et des groupes décident qui ouvre quoi."
+          "body": "Utilisez un seul compte ou une connexion par réseau social pour ouvrir toutes vos applications, et gérez qui a accès à quoi."
         },
         "safe_updates": {
           "title": "À jour, sans rien briser",
@@ -80,7 +80,7 @@
         },
         "monitoring": {
           "title": "Soyez averti avant vos utilisateurs",
-          "body": "Vous recevez un courriel ou un webhook quand un service tombe, qu'une sauvegarde échoue ou que le serveur manque de ressources."
+          "body": "Vous recevez une alerte par courriel ou par webhook quand un service tombe, qu'une sauvegarde échoue ou que le serveur manque de ressources."
         }
       }
     },
@@ -114,7 +114,7 @@
       "carousel_label": "Applications du catalogue"
     },
     "pricing_matrix": {
-      "title": "Communauté, Catena Pro ou Catena Business",
+      "title": "Communauté, Pro ou Business",
       "intro": "Chaque édition roule sur votre propre serveur. L'édition Communauté apporte tous les outils dont vous avez besoin pour héberger vos applications facilement et de façon sécuritaire. Pro ajoute l'automatisation qui garde le tout à jour, sauvegardé et supervisé automatiquement. Business ajoute le soutien et la conformité.",
       "cols": {
         "community": "Communauté",
@@ -310,7 +310,7 @@
         },
         "apps": {
           "question": "Quelles applications puis-je installer?",
-          "answer": "Le catalogue liste chaque application que vous ajoutez en une étape, avec une courte description. <a href='https://docs.catena.run/fr/catalog/'>Catalogue d'applications</a>."
+          "answer": "Le catalogue liste chaque application que vous pouvez ajouter en une étape, avec une courte description. <a href='https://docs.catena.run/fr/catalog/'>Catalogue d'applications</a>."
         }
       }
     },

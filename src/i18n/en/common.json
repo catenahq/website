@@ -64,11 +64,11 @@
         },
         "backups": {
           "title": "Your data comes back when you need it",
-          "body": "Catena makes verified, incremental backups, so you can restore one app or the whole server, or move to a new machine."
+          "body": "Catena makes verified, incremental backups, as often as you want. Restore one app or the whole server, or move to a new machine whenever required."
         },
         "sso": {
           "title": "One login for your apps",
-          "body": "One account opens all your apps, and groups decide who opens what."
+          "body": "Use one account or social login to open all your apps, and manage who can access what."
         },
         "safe_updates": {
           "title": "Up to date without the breakage",
@@ -80,7 +80,7 @@
         },
         "monitoring": {
           "title": "Know before your users do",
-          "body": "You get an email or a webhook when a service goes down, a backup fails or the server runs short of resources."
+          "body": "You get an email or a webhook alert when a service goes down, a backup fails or the server runs short of resources."
         }
       }
     },
@@ -114,7 +114,7 @@
       "carousel_label": "Apps in the catalog"
     },
     "pricing_matrix": {
-      "title": "Community, Catena Pro, or Catena Business",
+      "title": "Community, Pro, or Business",
       "intro": "Every edition runs on your own server. Community brings all the tools you need to host your applications easily and securely. Pro adds the automation that keeps things patched, backed up, and monitored automatically. Business adds support and compliance.",
       "cols": {
         "community": "Community",
@@ -310,7 +310,7 @@
         },
         "apps": {
           "question": "Which apps can I install?",
-          "answer": "The catalog lists every app you add in one step, each with a short description. <a href='https://docs.catena.run/en/catalog/'>App catalog</a>."
+          "answer": "The catalog lists every app you can add in one step, each with a short description. <a href='https://docs.catena.run/en/catalog/'>App catalog</a>."
         }
       }
     },
