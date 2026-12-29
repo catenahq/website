@@ -1,0 +1,36 @@
+---
+// One panel screenshot of the contracts package, in the page's language. Both
+// themes are in the page and the root's `.dark` class shows one of them, so the
+// theme button swaps the image without a reload. A missing image fails the
+// build with the resolver's error.
+import { Image } from "astro:assets";
+import { screenshot } from "@catenahq/contracts/screenshots/index.mjs";
+
+interface Props {
+  name: string;
+  locale: "en" | "fr";
+  alt: string;
+  sizes: string;
+  loading?: "lazy" | "eager";
+}
+
+const { name, locale, alt, sizes, loading = "lazy" } = Astro.props;
+
+const themes = [
+  ["light", "dark:hidden"],
+  ["dark", "hidden dark:block"],
+] as const;
+---
+
+{
+  themes.map(([theme, visibility]) => (
+    <Image
+      src={screenshot(name, locale, theme) as ImageMetadata}
+      alt={alt}
+      widths={[640, 960, 1280, 1920]}
+      sizes={sizes}
+      loading={loading}
+      class:list={["w-full h-auto border border-line rounded-[var(--catena-radius-lg)]", visibility]}
+    />
+  ))
+}

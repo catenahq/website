@@ -42,6 +42,10 @@ website; the logos are served under
 read the catalog prints one warning and shows the catalog link with no number
 and no carousel.
 
+The home page shows panel screenshots from the contracts `screenshots/`
+folder (`src/components/Screenshot.astro`), in the page's language and the
+current theme. A build that names an image the folder lacks fails.
+
 The header's selector pairs a language with a currency (FR - CA$,
 EN - CA$, EN - US$) and remembers the currency; a browser set to en-US
 starts on US$.

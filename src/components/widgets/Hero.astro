@@ -39,6 +39,11 @@ const reveal = "intersect-once intersect-quarter motion-safe:md:opacity-0 motion
           }
         </div>
       </div>
+      {Astro.slots.has("image") && (
+        <div class="max-w-5xl mx-auto mt-12 md:mt-16">
+          <slot name="image" />
+        </div>
+      )}
     </div>
   </div>
 </section>

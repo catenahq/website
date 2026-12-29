@@ -8,6 +8,7 @@ import FAQs from "../../components/widgets/FAQs.astro";
 import CallToAction from "../../components/widgets/CallToAction.astro";
 import AppCarousel from "../../components/AppCarousel.astro";
 import PricingMatrix from "../../components/PricingMatrix.astro";
+import Screenshot from "../../components/Screenshot.astro";
 import { readCatalog } from "@catenahq/contracts/catalog/read.mjs";
 import { locales, t } from "@catena/i18n";
 
@@ -33,6 +34,13 @@ const features = [
   title: t(locale, `common.home.features.items.${key}.title`),
   description: t(locale, `common.home.features.items.${key}.body`),
   icon,
+}));
+
+// The panel pages shown under the feature cards, one row each.
+const shots = ["monitoring", "backup-schedule", "maintenance"].map((name) => ({
+  name,
+  alt: t(locale, `common.home.screenshots.${name}.alt`),
+  caption: t(locale, `common.home.screenshots.${name}.caption`),
 }));
 
 // How it works, in order, each step with its icon.
@@ -66,14 +74,39 @@ const withLogo = (apps ?? []).filter((app) => app.logo);
     title={t(locale, "common.home.hero.headline")}
     subtitle={t(locale, "common.home.hero.subheadline")}
     actions={[book, { variant: "secondary", text: t(locale, "common.cta.see_features"), href: "#features" }]}
-  />
+  >
+    <Screenshot
+      slot="image"
+      name="apps-wrong"
+      locale={locale}
+      alt={t(locale, "common.home.screenshots.apps.alt")}
+      sizes="(min-width: 1072px) 1024px, calc(100vw - 2rem)"
+      loading="eager"
+    />
+  </Hero>
   <Features2
     id="features"
     title={t(locale, "common.home.features.title")}
     subtitle={t(locale, "common.home.features.subtitle")}
     items={features}
     muted
-  />
+  >
+    <div class="mt-12 md:mt-16 space-y-12 md:space-y-16">
+      {shots.map(({ name, alt, caption }, index) => (
+        <figure class:list={["flex flex-col gap-4 md:items-center md:gap-10", index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"]}>
+          <div class="md:w-3/5 md:shrink-0">
+            <Screenshot
+              name={name}
+              locale={locale}
+              alt={alt}
+              sizes="(min-width: 1280px) 740px, (min-width: 768px) 60vw, calc(100vw - 2rem)"
+            />
+          </div>
+          <figcaption class="text-lg text-muted text-pretty">{caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </Features2>
   <Steps id="how-it-works" title={t(locale, "common.home.steps.title")} items={steps} />
   <Content
     id="apps"
