@@ -84,6 +84,23 @@
         }
       }
     },
+    "screenshots": {
+      "apps": {
+        "alt": "La page Applications du panneau d'administration, avec une carte par application qui indique son état et sa version."
+      },
+      "monitoring": {
+        "alt": "La page de disponibilité du panneau d'administration, avec les services du serveur, leur état, leur part de temps en ligne et leur dernière vérification.",
+        "caption": "Chaque service est affiché avec son état, sa part de temps en ligne et l'heure de sa dernière vérification."
+      },
+      "backup-schedule": {
+        "alt": "La page des sauvegardes à garder du panneau d'administration, avec un nombre pour les sauvegardes les plus récentes, horaires, quotidiennes, hebdomadaires et mensuelles.",
+        "caption": "Vous fixez combien de sauvegardes récentes, horaires, quotidiennes, hebdomadaires et mensuelles sont conservées."
+      },
+      "maintenance": {
+        "alt": "La page Horaires du panneau d'administration, avec un tableau des tâches, leur place dans la maintenance, leur horaire propre et leur dernier résultat.",
+        "caption": "Un seul tableau montre chaque tâche, quand elle s'exécute et comment elle s'est terminée."
+      }
+    },
     "steps": {
       "title": "Comment ça fonctionne",
       "items": {

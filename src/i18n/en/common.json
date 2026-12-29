@@ -84,6 +84,23 @@
         }
       }
     },
+    "screenshots": {
+      "apps": {
+        "alt": "The Applications page of the admin panel, with a card for each application showing its state and version."
+      },
+      "monitoring": {
+        "alt": "The uptime page of the admin panel, listing the services of the server with their state, share of time up and last check.",
+        "caption": "Each service is listed with its state, the share of time it was up and the time of its last check."
+      },
+      "backup-schedule": {
+        "alt": "The backups to keep page of the admin panel, with a number for the most recent, hourly, daily, weekly and monthly backups.",
+        "caption": "You set how many recent, hourly, daily, weekly and monthly backups stay."
+      },
+      "maintenance": {
+        "alt": "The Schedules page of the admin panel, with a table of jobs, their place in the maintenance, their own schedule and their last result.",
+        "caption": "One table shows every job, when it runs and how it last ended."
+      }
+    },
     "steps": {
       "title": "How it works",
       "items": {
